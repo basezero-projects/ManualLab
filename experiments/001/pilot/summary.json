@@ -1,0 +1,79 @@
+{
+  "seed": 151102581899190,
+  "sha256": "876e19f819fc7a1134a4ce23ee17249ca3c524011388439cf5332d740f743250",
+  "meta": {
+    "seed": 43117,
+    "batch": 384,
+    "steps": 5400,
+    "params": 20096256,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.9.1+cu128"
+  },
+  "training": {
+    "step": 5400,
+    "n": 2,
+    "loss": 0.019716,
+    "grad": 0.04099,
+    "training_exact": 0.737,
+    "tokens": 105753600,
+    "targets": 55468800,
+    "padded_tps": 480772,
+    "seconds": 276.04,
+    "peak_mib": 4089
+  },
+  "per_length": 256,
+  "probes": 8,
+  "results": {
+    "familiar": {
+      "requested": 768,
+      "parsed": 735,
+      "passed": 477,
+      "exact": 459,
+      "total": 768
+    },
+    "novel": {
+      "requested": 768,
+      "parsed": 550,
+      "passed": 215,
+      "exact": 172,
+      "total": 768
+    },
+    "paired": {
+      "requested": 768,
+      "parsed": 569,
+      "passed": 214,
+      "exact": 179,
+      "total": 768,
+      "both_exact_changed": 112
+    },
+    "blank": {
+      "requested": 768,
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "total": 768
+    },
+    "wrong_manual": {
+      "requested": 768,
+      "parsed": 562,
+      "passed": 7,
+      "exact": 0,
+      "total": 768
+    },
+    "moved_delimiter": {
+      "requested": 768,
+      "parsed": 72,
+      "passed": 11,
+      "exact": 0,
+      "total": 768
+    },
+    "repeated_verb": {
+      "requested": 768,
+      "parsed": 578,
+      "passed": 313,
+      "exact": 259,
+      "total": 768
+    }
+  },
+  "seconds": 3.06
+}
