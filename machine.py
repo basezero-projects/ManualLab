@@ -1,6 +1,6 @@
 """Bounded integer-list interpreter. Generated text is never passed to a host runtime."""
 
-from world import CODE, END, FWD, NUM, OP, OPS, REV, A, B, K
+from world import CODE, END, FWD, INNER, INPUT, NEST, NUM, OP, OPS, REV, A, B, K
 
 
 def step(values, verb, k):
@@ -40,16 +40,35 @@ def step(values, verb, k):
     raise ValueError(verb)
 
 
+def instructions(body, form, direction):
+    if direction == NEST:
+        hole = form.index(INNER)
+        suffix = len(form) - hole - 1
+        outer = []
+        while body != [INPUT]:
+            if len(outer) == 4 or len(body) < len(form):
+                raise ValueError("unclosed expression")
+            stop = len(body) - suffix
+            outer.append(body[:hole] + [INNER] + body[stop:])
+            body = body[hole:stop]
+        if not outer:
+            raise ValueError("empty program")
+        return outer[::-1]
+    if direction not in (FWD, REV):
+        raise ValueError("unknown order")
+    if not body or len(body) % len(form) or len(body) > 4 * len(form):
+        raise ValueError("bad instruction count")
+    lines = [body[i : i + len(form)] for i in range(0, len(body), len(form))]
+    return lines if direction == FWD else lines[::-1]
+
+
 def parse(tokens, lex, form, direction):
     if not tokens or tokens[0] != CODE or END not in tokens:
         raise ValueError("expected program")
     body = tokens[1 : tokens.index(END)]
-    if not body or len(body) % len(form) or len(body) > 4 * len(form):
-        raise ValueError("bad instruction count")
     verbs = {tuple(pair): i + OP for i, pair in enumerate(lex)}
     result = []
-    for i in range(0, len(body), len(form)):
-        line = body[i : i + len(form)]
+    for line in instructions(body, form, direction):
         fields = {}
         for word, rule in zip(line, form):
             if rule in (A, B, K):
@@ -60,9 +79,7 @@ def parse(tokens, lex, form, direction):
         if verb is None or not NUM <= fields[K] < NUM + 8:
             raise ValueError("unknown command or argument")
         result.append([verb, fields[K]])
-    if direction not in (FWD, REV):
-        raise ValueError("unknown order")
-    return result if direction == FWD else result[::-1]
+    return result
 
 
 def execute(program, values):

@@ -39,7 +39,8 @@ def sample_worlds(seed, size, n, mode):
 
 def lookup(queries, lex, form, direction, rng, blank):
     size, n = queries.shape[0], queries.shape[1] - 2
-    manuals = np.full((size, 7 + 3 * n), BLANK, dtype=np.int64)
+    start = 1 + len(form[0])
+    manuals = np.full((size, start + 3 * n), BLANK, dtype=np.int64)
     requested = np.zeros(size, dtype=bool)
     for i, q in enumerate(queries):
         if (
@@ -52,9 +53,9 @@ def lookup(queries, lex, form, direction, rng, blank):
         order = rng.permutation(q[1:-1])
         if not blank:
             manuals[i, 0] = direction[i]
-            manuals[i, 1:7] = form[i]
+            manuals[i, 1:start] = form[i]
             for j, v in enumerate(order):
-                manuals[i, 7 + j * 3 : 10 + j * 3] = v, *lex[i, v - OP]
+                manuals[i, start + j * 3 : start + 3 + j * 3] = v, *lex[i, v - OP]
     return manuals, requested
 
 

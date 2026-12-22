@@ -99,5 +99,121 @@ def verify(root):
     print("Saved results verified.")
 
 
+def reference(row):
+    # Build the expected text directly, independently of the training array
+    # operations and the parser that originally scored each prediction.
+    n = row["n"]
+    mode, *slots = row["rule"].split()
+    entries = row["manual"].split()[-3 * n :]
+    lex = {entries[i]: entries[i + 1 : i + 3] for i in range(0, len(entries), 3)}
+    goal = row["goal"].split()
+    body = ["input"] if mode == "nest" else []
+    mapping = ["bind"]
+    for name, arg in zip(goal[::2], goal[1::2], strict=True):
+        head, tail = lex[name]
+        mapping.extend([name, head, tail])
+        substitutions = {"$head": [head], "$tail": [tail], "$n": [arg], "$inner": body}
+        line = [x for slot in slots for x in substitutions.get(slot, [slot])]
+        if mode == "nest":
+            body = line
+        elif mode == "backward":
+            body = line + body
+        else:
+            body.extend(line)
+    return " ".join(["write", *body, "end"]), " ".join(mapping)
+
+
+def verify_syntax(root):
+    summary = json.loads((root / "summary.json").read_text(encoding="utf8"))
+    require(
+        set(summary["results"])
+        == {
+            "novel",
+            "moved_delimiter",
+            "flat_five",
+            "nested_seen",
+            "nested_new",
+            "alternate",
+            "no_rule",
+            "wrong_rule",
+            "bare",
+        },
+        "complete syntax suite",
+    )
+    require(summary["meta"]["params"] == 20102400, "model size")
+    require(read_rows(root / "metrics.jsonl")[-1] == summary["training"], "training")
+    expected_keys = {(n, i) for n in (2, 3, 4) for i in range(summary["per_length"])}
+    records = {}
+    for mode, stats in summary["results"].items():
+        data = read_rows(root / f"{mode}.jsonl")
+        rows = {(r["n"], r["id"]): r for r in data}
+        require(
+            rows.keys() == expected_keys and len(data) == len(rows) == stats["total"],
+            mode,
+        )
+        for key, r in rows.items():
+            if mode not in ("wrong_rule", "no_rule"):
+                require(r["manual"].startswith(r["rule"] + " "), (mode, key, "rule"))
+            code, mapping = reference(r)
+            require((r["code"] == code) == r["exact"], (mode, key, "program"))
+            require((r["mapping"] == mapping) == r["mapped"], (mode, key, "mapping"))
+            require(r["exact"] <= r["passed"] <= r["parsed"], (mode, key, "execution"))
+        for field in ("mapped", "parsed", "passed", "exact"):
+            require(sum(r[field] for r in data) == stats[field], (mode, field))
+        counts = [sum(r["exact"] for r in data if r["n"] == n) for n in (2, 3, 4)]
+        require(counts == stats["by_length"], mode)
+        records[mode] = rows
+        print(f"{mode:17} {stats['exact']}/{len(data)}   by length {counts}")
+    for mode in ("novel", "moved_delimiter"):
+        old = read_rows(root.parent / "001" / "binding" / f"{mode}.jsonl")
+        require(len(old) == len(expected_keys), mode)
+        for r in old:
+            new = records[mode][r["n"], r["id"]]
+            require(
+                (r["goal"], r["query"], r["response"])
+                == (new["goal"], new["query"], new["manual"]),
+                mode,
+            )
+    both = 0
+    for key, row in records["nested_new"].items():
+        alt, hidden, wrong = [
+            records[m][key] for m in ("alternate", "no_rule", "wrong_rule")
+        ]
+        require(
+            alt["manual"] == wrong["manual"]
+            and row["rule"] == hidden["rule"] == wrong["rule"],
+            key,
+        )
+        require(row["rule"] != alt["rule"], key)
+        require(
+            hidden["manual"].split()[1 : -3 * key[0]]
+            == ["?"] * (len(row["rule"].split()) - 1),
+            key,
+        )
+        for r in (row, alt):
+            rule = r["rule"].split()
+            require(
+                rule.index("$n")
+                < rule.index("$inner")
+                < min(rule.index("$head"), rule.index("$tail")),
+                key,
+            )
+        for group in records.values():
+            other = group[key]
+            require(
+                other["goal"] == row["goal"]
+                and other["manual"].split()[-3 * key[0] :]
+                == row["manual"].split()[-3 * key[0] :],
+                key,
+            )
+        both += row["exact"] and alt["exact"] and row["code"] != alt["code"]
+    print(f"Two correct, distinct nested programs: {both}/{len(expected_keys)}")
+    print("Saved syntax results verified.")
+
+
 if __name__ == "__main__":
-    verify(Path(sys.argv[1]))
+    path = Path(sys.argv[1])
+    if path.name == "002":
+        verify_syntax(path)
+    else:
+        verify(path)

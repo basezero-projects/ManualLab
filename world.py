@@ -25,6 +25,7 @@ OPS = [
 ]
 OP, NUM, FIRST, SECOND, MARK = 16, 32, 48, 80, 112
 VOCAB, LENGTH, BIND = 128, 80, 12
+NEST, INNER, INPUT = 13, 14, 15
 WORDS = [
     "_",
     "task",
@@ -39,9 +40,9 @@ WORDS = [
     "$n",
     "?",
     "bind",
-    "_13",
-    "_14",
-    "_15",
+    "nest",
+    "$inner",
+    "input",
 ] + OPS
 WORDS += [str(i + 1) for i in range(16)]
 WORDS += [c + v for c in "bdgklmpr" for v in "aeio"]
@@ -97,8 +98,12 @@ def generate(rng, size, n, novel=False, fresh_pairs=False):
     return tasks, lex, form, direction
 
 
-def demo(rng, size, n):
+def demo(rng, size, n, *, varied=False):
     tasks, lex, form, direction = generate(rng, size, n)
+    if varied:
+        from syntax import train_rules
+
+        form, direction = train_rules(rng, size, direction)
     row = np.arange(size)[:, None]
     verbs = tasks[:, :, 0]
     spelling = lex[row, verbs - OP]
@@ -109,6 +114,10 @@ def demo(rng, size, n):
     code = np.where(line == B, spelling[:, :, 1:], code)
     code = np.where(line == K, tasks[:, :, 1:], code)
     code = np.where((direction == REV)[:, None, None], code[:, ::-1], code)
+    if direction[0] == NEST:
+        from syntax import wrap
+
+        code = wrap(code, form)
     seq = np.zeros((size, LENGTH + 1), dtype=np.int64)
     targets = np.full_like(seq, -100)
     pos = 0

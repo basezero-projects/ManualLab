@@ -9,9 +9,13 @@ import torch
 from evaluate import decode, load, lookup
 from machine import execute, parse
 from world import (
+    END,
     FIRST,
     FWD,
+    INNER,
+    LENGTH,
     MARK,
+    NEST,
     NUM,
     OP,
     OPS,
@@ -35,12 +39,13 @@ def read_manual(path):
     direction = WORDS.index(rows[0][0])
     form = [WORDS.index(word) for word in rows[0][1:]]
     if (
-        direction not in (FWD, REV)
-        or len(form) != 6
-        or sorted(x for x in form if x < MARK) != [A, B, K]
+        direction not in (FWD, REV, NEST)
+        or not 4 <= len(form) <= 7
+        or sorted(x for x in form if x < MARK)
+        != ([A, B, K, INNER] if direction == NEST else [A, B, K])
     ):
         raise ValueError(
-            "Expected direction, $head $tail $n and three punctuation marks"
+            "Expected 4 to 7 slots with $head $tail $n and, for nest, $inner"
         )
     mapping = {}
     for name, head, tail in rows[1:]:
@@ -68,12 +73,15 @@ def play(checkpoint, manual, goal, values):
     refs, _ = lookup(
         query, lex[None], form[None], [order], np.random.default_rng(34), False
     )
-    raw = decode(model, np.column_stack((prompt, query, refs)), 9 * n + 3)[0]
+    context = np.column_stack((prompt, query, refs))
+    raw = decode(model, context, min(10 * n + 3, LENGTH + 1 - context.shape[1]))[0]
     print(render(prompt[0]))
     print(render(query[0]))
     print(render(refs[0]))
     print(render(raw[: 3 * n + 1]))
     code = raw[3 * n + 1 :].tolist()
+    if END in code:
+        code = code[: code.index(END) + 1]
     print(render(code))
     try:
         program = parse(code, lex.tolist(), form.tolist(), order)

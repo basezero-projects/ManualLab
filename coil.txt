@@ -1,0 +1,17 @@
+nest $n ( $inner ) $head $tail
+add la in
+multiply gi at
+subtract bo ex
+rotate ke os
+take mi eh
+drop ra of
+repeat go ix
+append do ax
+prepend be ag
+mod ka an
+clip ma ef
+floor de as
+remove bi it
+count pi ot
+above re is
+below ko al

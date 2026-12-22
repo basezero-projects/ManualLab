@@ -1,0 +1,137 @@
+{
+  "seed": 151102581899190,
+  "per_length": 256,
+  "probes": 8,
+  "sha256": "8713399ad71751894ab5b20f9ac1453afce75b7c73c976ad04311615c68eeb71",
+  "meta": {
+    "seed": 43117,
+    "batch": 384,
+    "steps": 4800,
+    "params": 20102400,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.9.1+cu128",
+    "experiment": "002"
+  },
+  "training": {
+    "step": 4800,
+    "n": 2,
+    "loss": 1e-06,
+    "grad": 1e-05,
+    "training_exact": 1.0,
+    "tokens": 110455680,
+    "targets": 66052992,
+    "padded_tps": 490671,
+    "seconds": 300.52,
+    "peak_mib": 5065
+  },
+  "results": {
+    "novel": {
+      "mapped": 768,
+      "parsed": 768,
+      "passed": 768,
+      "exact": 768,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        256
+      ]
+    },
+    "moved_delimiter": {
+      "mapped": 768,
+      "parsed": 768,
+      "passed": 768,
+      "exact": 768,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        256
+      ]
+    },
+    "flat_five": {
+      "mapped": 768,
+      "parsed": 694,
+      "passed": 692,
+      "exact": 691,
+      "total": 768,
+      "by_length": [
+        254,
+        255,
+        182
+      ]
+    },
+    "nested_seen": {
+      "mapped": 768,
+      "parsed": 768,
+      "passed": 768,
+      "exact": 768,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        256
+      ]
+    },
+    "nested_new": {
+      "mapped": 768,
+      "parsed": 677,
+      "passed": 658,
+      "exact": 652,
+      "total": 768,
+      "by_length": [
+        255,
+        223,
+        174
+      ]
+    },
+    "alternate": {
+      "mapped": 768,
+      "parsed": 682,
+      "passed": 667,
+      "exact": 661,
+      "total": 768,
+      "by_length": [
+        255,
+        223,
+        183
+      ]
+    },
+    "no_rule": {
+      "mapped": 767,
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "total": 768,
+      "by_length": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wrong_rule": {
+      "mapped": 768,
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "total": 768,
+      "by_length": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bare": {
+      "mapped": 768,
+      "parsed": 223,
+      "passed": 223,
+      "exact": 223,
+      "total": 768,
+      "by_length": [
+        216,
+        7,
+        0
+      ]
+    }
+  }
+}

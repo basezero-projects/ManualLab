@@ -6,6 +6,15 @@ Each experiment gets a numbered folder so that a new run never overwrites an ear
 | --- | --- | --- | ---: | ---: | --- |
 | [001](../RESULTS.md) | 2026-12-22 | Pilot, write code immediately | 172/768 | 0/768 | [Summary](001/pilot/summary.json) · [Predictions](001/pilot/novel.jsonl) |
 | [001](../RESULTS.md) | 2026-12-22 | Write mappings before code | 559/768 | 31/768 | [Summary](001/binding/summary.json) · [Predictions](001/binding/novel.jsonl) |
+| [002](002/README.md) | 2026-12-22 | Vary instruction lengths and add nesting | 768/768 | 768/768 | [Summary](002/summary.json) · [Predictions](002/novel.jsonl) |
+
+## 002 · Nested syntax
+
+The table tracks the same two flat tests over time. Experiment 002 also reserved an entire family of nested rules. It got 652/768 exactly right on that family and 223/768 when the nesting rule had no punctuation. The glossary stayed available when I hid the syntax rule. Exact matches dropped to zero.
+
+[Plan](002/PLAN.md) · [Results and sample failures](002/README.md) · [Primary predictions](002/nested_new.jsonl)
+
+Run `python verify_results.py experiments/002` to rebuild expected programs and check the two shared tests against Experiment 001.
 
 ## 001 · Reading a new manual
 
@@ -39,4 +48,4 @@ Each JSONL line represents one trial. The pair `(n, id)` identifies the program 
 3. Save a summary and the raw successes and failures for each run. Remove machine-specific paths and process IDs. Compare models on matching goals and show separate counts by program length.
 4. Check the scores against the traces and add a dated row here. Preserve earlier results. Record any change to the test protocol before comparing different experiments.
 
-The next open question is whether varying instruction lengths and slot positions during training helps on completely reserved layouts.
+Experiment 002 follows up on the final-slot failure by varying instruction lengths and testing a reserved family of nested expressions.
