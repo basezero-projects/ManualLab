@@ -117,7 +117,7 @@ def trial(model, seed, size, n, mode):
 
 def load(path):
     saved = torch.load(path, map_location="cpu", weights_only=True)
-    model = Model()
+    model = Model(passes=saved["meta"].get("passes", 1))
     model.load_state_dict(saved["model"])
     return model.eval().cuda().bfloat16(), saved
 

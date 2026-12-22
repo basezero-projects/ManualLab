@@ -40,13 +40,13 @@ def step(values, verb, k):
     raise ValueError(verb)
 
 
-def instructions(body, form, direction):
+def instructions(body, form, direction, limit=4):
     if direction == NEST:
         hole = form.index(INNER)
         suffix = len(form) - hole - 1
         outer = []
         while body != [INPUT]:
-            if len(outer) == 4 or len(body) < len(form):
+            if len(outer) == limit or len(body) < len(form):
                 raise ValueError("unclosed expression")
             stop = len(body) - suffix
             outer.append(body[:hole] + [INNER] + body[stop:])
@@ -56,19 +56,19 @@ def instructions(body, form, direction):
         return outer[::-1]
     if direction not in (FWD, REV):
         raise ValueError("unknown order")
-    if not body or len(body) % len(form) or len(body) > 4 * len(form):
+    if not body or len(body) % len(form) or len(body) > limit * len(form):
         raise ValueError("bad instruction count")
     lines = [body[i : i + len(form)] for i in range(0, len(body), len(form))]
     return lines if direction == FWD else lines[::-1]
 
 
-def parse(tokens, lex, form, direction):
+def parse(tokens, lex, form, direction, *, limit=4):
     if not tokens or tokens[0] != CODE or END not in tokens:
         raise ValueError("expected program")
     body = tokens[1 : tokens.index(END)]
     verbs = {tuple(pair): i + OP for i, pair in enumerate(lex)}
     result = []
-    for line in instructions(body, form, direction):
+    for line in instructions(body, form, direction, limit):
         fields = {}
         for word, rule in zip(line, form):
             if rule in (A, B, K):
@@ -82,16 +82,25 @@ def parse(tokens, lex, form, direction):
     return result
 
 
-def execute(program, values):
+def execute(program, values, *, max_items=None):
     for verb, arg in program:
         values = step(values, OPS[int(verb) - OP], int(arg) - NUM + 1)
+        if max_items is not None and len(values) > max_items:
+            raise OverflowError("list budget exceeded")
     return values
 
 
-def check(tokens, tasks, lex, form, direction, probes):
+def check(tokens, tasks, lex, form, direction, probes, *, limit=4):
     try:
-        parsed = parse(tokens, lex, form, direction)
+        parsed = parse(tokens, lex, form, direction, limit=limit)
     except ValueError:
         return False, False, False
-    passed = all(execute(parsed, sample) == execute(tasks, sample) for sample in probes)
+    try:
+        passed = all(
+            execute(parsed, sample, max_items=65536)
+            == execute(tasks, sample, max_items=65536)
+            for sample in probes
+        )
+    except OverflowError:
+        passed = False
     return True, passed, parsed == tasks

@@ -34,8 +34,9 @@ class Block(nn.Module):
 
 
 class Model(nn.Module):
-    def __init__(self):
+    def __init__(self, passes=1):
         super().__init__()
+        self.passes = passes
         self.token = nn.Embedding(VOCAB, WIDTH)
         self.pos = nn.Parameter(torch.randn(LENGTH, WIDTH) * 0.02)
         self.layers = nn.Sequential(
@@ -52,4 +53,10 @@ class Model(nn.Module):
 
     def forward(self, ids):
         x = self.token(ids) + self.pos[: ids.size(1)]
-        return F.linear(self.layers(x), self.token.weight)
+        for index, layer in enumerate(self.layers):
+            x = layer(x)
+            if index == 6:
+                for _ in range(self.passes - 1):
+                    for j in range(4, 7):
+                        x = self.layers[j](x)
+        return F.linear(x, self.token.weight)

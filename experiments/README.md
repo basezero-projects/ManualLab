@@ -7,6 +7,16 @@ Each experiment gets a numbered folder so that a new run never overwrites an ear
 | [001](../RESULTS.md) | 2026-12-22 | Pilot, write code immediately | 172/768 | 0/768 | [Summary](001/pilot/summary.json) · [Predictions](001/pilot/novel.jsonl) |
 | [001](../RESULTS.md) | 2026-12-22 | Write mappings before code | 559/768 | 31/768 | [Summary](001/binding/summary.json) · [Predictions](001/binding/novel.jsonl) |
 | [002](002/README.md) | 2026-12-22 | Vary instruction lengths and add nesting | 768/768 | 768/768 | [Summary](002/summary.json) · [Predictions](002/novel.jsonl) |
+| [003A](003/REPEAT.md) | 2026-12-22 | Repeat three blocks in the direct writer | 768/768 | 768/768 | [Summary](003/repeat/summary.json) · [Predictions](003/repeat/novel.jsonl) |
+| [003B](003/README.md) | 2026-12-22 | Compile one syntax line with host lookup and execution | 768/768 | 768/768 | [Summary](003/skills/summary.json) · [Predictions](003/skills/novel.jsonl) |
+
+## 003 · Repetition, compilation and reuse
+
+Repeating layers raised reserved nesting from 652 to 728 exact programs out of 768. A separate model trained to generate procedures got 768 but failed every punctuation-free case. In 003C I saved 499 verified procedures and reloaded them. Across 3,072 long tasks the cache had 2,048 exact hits and 1,024 misses. C shares B's weights during setup and has a separate long test, so it has no row in the short comparison above.
+
+[Plan](003/PLAN.md) · [Results](003/README.md) · [Method](003/METHOD.md) · [Procedure bank](003/skills/skills.json)
+
+Run `python -B verify_003.py experiments/003` for the offline recount and procedure replay.
 
 ## 002 · Nested syntax
 
@@ -43,9 +53,9 @@ Each JSONL line represents one trial. The pair `(n, id)` identifies the program 
 
 ### Recording the next experiment
 
-1. Write down the question, comparison, primary score and reserved cases before training. Use a fresh folder such as `experiments/002/`.
+1. Write down the question, comparison, primary score and reserved cases before training. Use a fresh folder such as `experiments/004/`.
 2. Record the source revision, training settings, environment, seeds, checkpoint digest and any changes from the baseline. Keep weights and temporary files under `runs/`.
 3. Save a summary and the raw successes and failures for each run. Remove machine-specific paths and process IDs. Compare models on matching goals and show separate counts by program length.
 4. Check the scores against the traces and add a dated row here. Preserve earlier results. Record any change to the test protocol before comparing different experiments.
 
-Experiment 002 follows up on the final-slot failure by varying instruction lengths and testing a reserved family of nested expressions.
+Experiment 003 follows up on the nesting failures with repeated layers and external procedures.

@@ -12,7 +12,7 @@ import torch
 from torch.nn import functional as F
 
 from net import Model
-from world import LENGTH, VOCAB, demo
+from world import VOCAB, demo
 
 
 def run(out, steps=4800, batch=384, seed=43117, experiment="001"):
@@ -20,7 +20,7 @@ def run(out, steps=4800, batch=384, seed=43117, experiment="001"):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     assert torch.cuda.is_bf16_supported()
-    model = Model().cuda()
+    model = Model(passes=2 if experiment == "003a" else 1).cuda()
     start = time.perf_counter()
     opt = torch.optim.AdamW(
         model.parameters(), lr=0.0005, fused=True, betas=(0.9, 0.95), weight_decay=0.05
@@ -33,6 +33,7 @@ def run(out, steps=4800, batch=384, seed=43117, experiment="001"):
         "gpu": torch.cuda.get_device_name(),
         "torch": str(torch.__version__),
         "experiment": experiment,
+        "passes": model.passes,
     }
     print(json.dumps(meta), flush=True)
     log = (out / "metrics.jsonl").open("x", encoding="utf8")
@@ -42,7 +43,12 @@ def run(out, steps=4800, batch=384, seed=43117, experiment="001"):
         scale *= 0.55 + 0.45 * math.cos(math.pi * step / steps)
         opt.param_groups[0]["lr"] = 0.0005 * scale
         n = (2, 3, 4, 4)[step % 4]
-        examples = demo(rng, batch, n, varied=experiment == "002")
+        if experiment == "003b":
+            from procedures import demonstrations
+
+            examples = demonstrations(rng, batch)
+        else:
+            examples = demo(rng, batch, n, varied=experiment in ("002", "003a"))
         total += int(np.count_nonzero(examples[0]))
         supervised += int((examples[1] != -100).sum())
         x, y = torch.from_numpy(examples).cuda(non_blocking=True).unbind()
@@ -58,13 +64,13 @@ def run(out, steps=4800, batch=384, seed=43117, experiment="001"):
             seconds = time.perf_counter() - start
             row = {
                 "step": step,
-                "n": n,
+                "n": None if experiment == "003b" else n,
                 "loss": round(loss.item(), 6),
                 "grad": round(norm.item(), 5),
                 "training_exact": round(acc, 4),
                 "tokens": total,
                 "targets": supervised,
-                "padded_tps": round(batch * step * LENGTH / seconds),
+                "padded_tps": round(batch * step * x.shape[1] / seconds),
                 "seconds": round(seconds, 2),
                 "peak_mib": round(torch.cuda.max_memory_allocated() / 2**20),
             }
@@ -83,7 +89,9 @@ def run(out, steps=4800, batch=384, seed=43117, experiment="001"):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("out", type=Path)
-    ap.add_argument("--experiment", choices=("001", "002"), default="001")
+    ap.add_argument(
+        "--experiment", choices=("001", "002", "003a", "003b"), default="001"
+    )
     ap.add_argument("--steps", type=int, default=4800)
     ap.add_argument("--batch", type=int, default=384)
     ap.add_argument("--seed", type=int, default=43117)

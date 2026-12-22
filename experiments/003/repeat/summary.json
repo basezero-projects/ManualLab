@@ -1,0 +1,207 @@
+{
+  "seed": 151102581899190,
+  "per_length": 256,
+  "probes": 8,
+  "sha256": "6a35da679d9dfc781e4a9ebef98ae56fa911246e76cfda8552391a6836f17515",
+  "meta": {
+    "seed": 43117,
+    "batch": 384,
+    "steps": 4800,
+    "params": 20102400,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.9.1+cu128",
+    "experiment": "003a",
+    "passes": 2
+  },
+  "training": {
+    "step": 4800,
+    "n": 2,
+    "loss": 3e-06,
+    "grad": 8e-05,
+    "training_exact": 1.0,
+    "tokens": 110455680,
+    "targets": 66052992,
+    "padded_tps": 389607,
+    "seconds": 378.47,
+    "peak_mib": 6318
+  },
+  "results": {
+    "novel": {
+      "parsed": 768,
+      "passed": 768,
+      "exact": 768,
+      "mapped": 768,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        256
+      ]
+    },
+    "moved_delimiter": {
+      "parsed": 768,
+      "passed": 768,
+      "exact": 768,
+      "mapped": 768,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        256
+      ]
+    },
+    "flat_five": {
+      "parsed": 518,
+      "passed": 514,
+      "exact": 514,
+      "mapped": 766,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        2
+      ]
+    },
+    "nested_seen": {
+      "parsed": 765,
+      "passed": 765,
+      "exact": 765,
+      "mapped": 767,
+      "total": 768,
+      "by_length": [
+        256,
+        255,
+        254
+      ]
+    },
+    "nested_new": {
+      "parsed": 766,
+      "passed": 738,
+      "exact": 728,
+      "mapped": 767,
+      "total": 768,
+      "by_length": [
+        255,
+        256,
+        217
+      ]
+    },
+    "alternate": {
+      "parsed": 766,
+      "passed": 741,
+      "exact": 730,
+      "mapped": 767,
+      "total": 768,
+      "by_length": [
+        255,
+        256,
+        219
+      ]
+    },
+    "no_rule": {
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "mapped": 726,
+      "total": 768,
+      "by_length": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wrong_rule": {
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "mapped": 767,
+      "total": 768,
+      "by_length": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bare": {
+      "parsed": 156,
+      "passed": 155,
+      "exact": 155,
+      "mapped": 765,
+      "total": 768,
+      "by_length": [
+        153,
+        2,
+        0
+      ]
+    },
+    "pass1_nested_new": {
+      "parsed": 660,
+      "passed": 546,
+      "exact": 512,
+      "mapped": 712,
+      "total": 768,
+      "by_length": [
+        245,
+        166,
+        101
+      ]
+    },
+    "pass1_bare": {
+      "parsed": 47,
+      "passed": 45,
+      "exact": 45,
+      "mapped": 698,
+      "total": 768,
+      "by_length": [
+        45,
+        0,
+        0
+      ]
+    },
+    "pass3_nested_new": {
+      "parsed": 757,
+      "passed": 737,
+      "exact": 733,
+      "mapped": 767,
+      "total": 768,
+      "by_length": [
+        248,
+        255,
+        230
+      ]
+    },
+    "pass3_bare": {
+      "parsed": 131,
+      "passed": 130,
+      "exact": 130,
+      "mapped": 765,
+      "total": 768,
+      "by_length": [
+        124,
+        6,
+        0
+      ]
+    },
+    "baseline_five": {
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "mapped": 0,
+      "total": 256,
+      "by_length": [
+        0
+      ]
+    },
+    "recurrent_five": {
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "mapped": 0,
+      "total": 256,
+      "by_length": [
+        0
+      ]
+    }
+  },
+  "baseline_sha256": "8713399ad71751894ab5b20f9ac1453afce75b7c73c976ad04311615c68eeb71"
+}

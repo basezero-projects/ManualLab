@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="368" viewBox="0 0 960 368" role="img" aria-labelledby="title description">
+  <title id="title">Exact programs out of 768 per test</title>
+  <desc id="description">Scores for direct writing, repeated layers and a learned procedure with external execution. Reserved nesting 652, 728, 768. Flat, five slots 691, 514, 0. No punctuation 223, 155, 0.</desc>
+  <rect width="960" height="368" rx="18" fill="#0D1C2C"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="32" y="44" fill="#F4FAFF" font-size="26" font-weight="700">Exact programs out of 768 per test</text>
+    <text x="928" y="43" text-anchor="end" font-size="15" font-weight="600" letter-spacing="1.3" fill="#82DCC7">EXPERIMENT 003</text>
+    <rect x="32" y="68" width="14" height="14" rx="3" fill="#8CBDF4"/>
+    <text x="55" y="81" font-size="18" fill="#D7E7F8">002 · Direct</text>
+    <rect x="260" y="68" width="14" height="14" rx="3" fill="#FFC584"/>
+    <text x="283" y="81" font-size="18" fill="#D7E7F8">003A · Repeated layers</text>
+    <rect x="590" y="68" width="14" height="14" rx="3" fill="#5FE1BC"/>
+    <text x="613" y="81" font-size="18" fill="#D7E7F8">003B · Procedure + executor</text>
+    <text x="32" y="144" font-size="20" fill="#E4EDF6">Reserved nesting</text>
+    <rect x="240" y="108" width="614.4" height="14" rx="3" fill="#23394E"/>
+    <rect x="240" y="108" width="521.6" height="14" rx="3" fill="#8CBDF4"/>
+    <text x="924" y="121" text-anchor="end" font-size="18" font-weight="600" fill="#8CBDF4">652</text>
+    <rect x="240" y="130" width="614.4" height="14" rx="3" fill="#23394E"/>
+    <rect x="240" y="130" width="582.4" height="14" rx="3" fill="#FFC584"/>
+    <text x="924" y="143" text-anchor="end" font-size="18" font-weight="600" fill="#FFC584">728</text>
+    <rect x="240" y="152" width="614.4" height="14" rx="3" fill="#23394E"/>
+    <rect x="240" y="152" width="614.4" height="14" rx="3" fill="#5FE1BC"/>
+    <text x="924" y="165" text-anchor="end" font-size="18" font-weight="600" fill="#5FE1BC">768</text>
+    <text x="32" y="229" font-size="20" fill="#E4EDF6">Flat, five slots</text>
+    <rect x="240" y="193" width="614.4" height="14" rx="3" fill="#23394E"/>
+    <rect x="240" y="193" width="552.8" height="14" rx="3" fill="#8CBDF4"/>
+    <text x="924" y="206" text-anchor="end" font-size="18" font-weight="600" fill="#8CBDF4">691</text>
+    <rect x="240" y="215" width="614.4" height="14" rx="3" fill="#23394E"/>
+    <rect x="240" y="215" width="411.2" height="14" rx="3" fill="#FFC584"/>
+    <text x="924" y="228" text-anchor="end" font-size="18" font-weight="600" fill="#FFC584">514</text>
+    <rect x="240" y="237" width="614.4" height="14" rx="3" fill="#23394E"/>
+    <rect x="240" y="237" width="0.0" height="14" rx="3" fill="#5FE1BC"/>
+    <text x="924" y="250" text-anchor="end" font-size="18" font-weight="600" fill="#5FE1BC">0</text>
+    <text x="32" y="314" font-size="20" fill="#E4EDF6">No punctuation</text>
+    <rect x="240" y="278" width="614.4" height="14" rx="3" fill="#23394E"/>
+    <rect x="240" y="278" width="178.4" height="14" rx="3" fill="#8CBDF4"/>
+    <text x="924" y="291" text-anchor="end" font-size="18" font-weight="600" fill="#8CBDF4">223</text>
+    <rect x="240" y="300" width="614.4" height="14" rx="3" fill="#23394E"/>
+    <rect x="240" y="300" width="124.0" height="14" rx="3" fill="#FFC584"/>
+    <text x="924" y="313" text-anchor="end" font-size="18" font-weight="600" fill="#FFC584">155</text>
+    <rect x="240" y="322" width="614.4" height="14" rx="3" fill="#23394E"/>
+    <rect x="240" y="322" width="0.0" height="14" rx="3" fill="#5FE1BC"/>
+    <text x="924" y="335" text-anchor="end" font-size="18" font-weight="600" fill="#5FE1BC">0</text>
+  </g>
+</svg>

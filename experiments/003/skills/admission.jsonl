@@ -1,0 +1,500 @@
+{"rule": "backward ! | $tail $head $n ;", "procedure": "empty left ; left $n left $head left $tail left | left ! end", "accepted": true}
+{"rule": "backward $n % $tail = $head ]", "procedure": "empty left ] left $head left = left $tail left % left $n end", "accepted": true}
+{"rule": "backward $n ) ~ $tail $head ]", "procedure": "empty left ] left $head left $tail left ~ left ) left $n end", "accepted": true}
+{"rule": "forward ] $head $n [ $tail @", "procedure": "empty right ] right $head right $n right [ right $tail right @ end", "accepted": true}
+{"rule": "backward $n $tail ( ! $head |", "procedure": "empty left | left $head left ! left ( left $tail left $n end", "accepted": true}
+{"rule": "backward $head $n + $tail | @", "procedure": "empty left @ left | left $tail left + left $n left $head end", "accepted": true}
+{"rule": "backward $head $n [ $tail ~ %", "procedure": "empty left % left ~ left $tail left [ left $n left $head end", "accepted": true}
+{"rule": "forward $n $tail | , $head %", "procedure": "empty right $n right $tail right | right , right $head right % end", "accepted": true}
+{"rule": "forward $head $n $tail @ ! ;", "procedure": "empty right $head right $n right $tail right @ right ! right ; end", "accepted": true}
+{"rule": "forward $tail $head $n % = }", "procedure": "empty right $tail right $head right $n right % right = right } end", "accepted": true}
+{"rule": "forward $head $n % { $tail [", "procedure": "empty right $head right $n right % right { right $tail right [ end", "accepted": true}
+{"rule": "backward $n | $tail + $head ;", "procedure": "empty left ; left $head left + left $tail left | left $n end", "accepted": true}
+{"rule": "backward % $head $n ( $tail +", "procedure": "empty left + left $tail left ( left $n left $head left % end", "accepted": true}
+{"rule": "forward [ $head $n ] $tail %", "procedure": "empty right [ right $head right $n right ] right $tail right % end", "accepted": true}
+{"rule": "backward $head $n $tail : ( |", "procedure": "empty left | left ( left : left $tail left $n left $head end", "accepted": true}
+{"rule": "backward ) $head $n : $tail !", "procedure": "empty left ! left $tail left : left $n left $head left ) end", "accepted": true}
+{"rule": "backward $tail = $head $n , @", "procedure": "empty left @ left , left $n left $head left = left $tail end", "accepted": true}
+{"rule": "forward [ $tail , $head $n }", "procedure": "empty right [ right $tail right , right $head right $n right } end", "accepted": true}
+{"rule": "forward [ : $tail $head $n )", "procedure": "empty right [ right : right $tail right $head right $n right ) end", "accepted": true}
+{"rule": "forward $n { @ $tail $head |", "procedure": "empty right $n right { right @ right $tail right $head right | end", "accepted": true}
+{"rule": "forward ; $tail $head $n [ )", "procedure": "empty right ; right $tail right $head right $n right [ right ) end", "accepted": true}
+{"rule": "forward $head $n ] { $tail |", "procedure": "empty right $head right $n right ] right { right $tail right | end", "accepted": true}
+{"rule": "backward $tail $head $n : ; )", "procedure": "empty left ) left ; left : left $n left $head left $tail end", "accepted": true}
+{"rule": "forward $tail [ ] $head $n }", "procedure": "empty right $tail right [ right ] right $head right $n right } end", "accepted": true}
+{"rule": "forward $n : { $tail $head [", "procedure": "empty right $n right : right { right $tail right $head right [ end", "accepted": true}
+{"rule": "forward { $head $n $tail ( ~", "procedure": "empty right { right $head right $n right $tail right ( right ~ end", "accepted": true}
+{"rule": "backward $n [ $tail @ $head (", "procedure": "empty left ( left $head left @ left $tail left [ left $n end", "accepted": true}
+{"rule": "forward @ = $tail $head $n ~", "procedure": "empty right @ right = right $tail right $head right $n right ~ end", "accepted": true}
+{"rule": "forward + $tail } $head $n [", "procedure": "empty right + right $tail right } right $head right $n right [ end", "accepted": true}
+{"rule": "backward @ ( $head $n $tail ~", "procedure": "empty left ~ left $tail left $n left $head left ( left @ end", "accepted": true}
+{"rule": "forward $n $tail , ! $head @", "procedure": "empty right $n right $tail right , right ! right $head right @ end", "accepted": true}
+{"rule": "backward = $tail | $head $n (", "procedure": "empty left ( left $n left $head left | left $tail left = end", "accepted": true}
+{"rule": "backward ; ( $head $n $tail ,", "procedure": "empty left , left $tail left $n left $head left ( left ; end", "accepted": true}
+{"rule": "forward + $tail @ $head $n {", "procedure": "empty right + right $tail right @ right $head right $n right { end", "accepted": true}
+{"rule": "backward $head $n ~ = $tail ;", "procedure": "empty left ; left $tail left = left ~ left $n left $head end", "accepted": true}
+{"rule": "forward $tail $head $n } ! ,", "procedure": "empty right $tail right $head right $n right } right ! right , end", "accepted": true}
+{"rule": "backward | ~ $head $n $tail (", "procedure": "empty left ( left $tail left $n left $head left ~ left | end", "accepted": true}
+{"rule": "forward $tail [ $head $n ) =", "procedure": "empty right $tail right [ right $head right $n right ) right = end", "accepted": true}
+{"rule": "forward $head $n $tail ) = +", "procedure": "empty right $head right $n right $tail right ) right = right + end", "accepted": true}
+{"rule": "forward : , $head $n $tail ;", "procedure": "empty right : right , right $head right $n right $tail right ; end", "accepted": true}
+{"rule": "backward | } $head $n $tail ]", "procedure": "empty left ] left $tail left $n left $head left } left | end", "accepted": true}
+{"rule": "backward $tail , $head $n ] )", "procedure": "empty left ) left ] left $n left $head left , left $tail end", "accepted": true}
+{"rule": "backward $n ] % $tail $head [", "procedure": "empty left [ left $head left $tail left % left ] left $n end", "accepted": true}
+{"rule": "forward ) $tail $head $n % =", "procedure": "empty right ) right $tail right $head right $n right % right = end", "accepted": true}
+{"rule": "forward % ) $head $n $tail }", "procedure": "empty right % right ) right $head right $n right $tail right } end", "accepted": true}
+{"rule": "backward ( $head $n ~ $tail :", "procedure": "empty left : left $tail left ~ left $n left $head left ( end", "accepted": true}
+{"rule": "backward $tail @ $head $n = :", "procedure": "empty left : left = left $n left $head left @ left $tail end", "accepted": true}
+{"rule": "backward $tail = : $head $n (", "procedure": "empty left ( left $n left $head left : left = left $tail end", "accepted": true}
+{"rule": "backward $n $tail ) : $head @", "procedure": "empty left @ left $head left : left ) left $tail left $n end", "accepted": true}
+{"rule": "forward $tail $head $n ! ~ @", "procedure": "empty right $tail right $head right $n right ! right ~ right @ end", "accepted": true}
+{"rule": "backward ( = $tail $head $n [", "procedure": "empty left [ left $n left $head left $tail left = left ( end", "accepted": true}
+{"rule": "backward $n ( $tail , $head @", "procedure": "empty left @ left $head left , left $tail left ( left $n end", "accepted": true}
+{"rule": "forward $tail ! @ $head $n ,", "procedure": "empty right $tail right ! right @ right $head right $n right , end", "accepted": true}
+{"rule": "forward ) $tail ; $head $n (", "procedure": "empty right ) right $tail right ; right $head right $n right ( end", "accepted": true}
+{"rule": "backward $head $n } $tail , +", "procedure": "empty left + left , left $tail left } left $n left $head end", "accepted": true}
+{"rule": "backward = $tail ~ $head $n )", "procedure": "empty left ) left $n left $head left ~ left $tail left = end", "accepted": true}
+{"rule": "forward $tail ] ; $head $n =", "procedure": "empty right $tail right ] right ; right $head right $n right = end", "accepted": true}
+{"rule": "backward $n $tail : } $head ;", "procedure": "empty left ; left $head left } left : left $tail left $n end", "accepted": true}
+{"rule": "forward $tail $head $n = } |", "procedure": "empty right $tail right $head right $n right = right } right | end", "accepted": true}
+{"rule": "forward $head $n } $tail | [", "procedure": "empty right $head right $n right } right $tail right | right [ end", "accepted": true}
+{"rule": "backward $n } $tail [ $head )", "procedure": "empty left ) left $head left [ left $tail left } left $n end", "accepted": true}
+{"rule": "forward ] | $head $n $tail ,", "procedure": "empty right ] right | right $head right $n right $tail right , end", "accepted": true}
+{"rule": "backward $tail : | $head $n [", "procedure": "empty left [ left $n left $head left | left : left $tail end", "accepted": true}
+{"rule": "forward $tail $head $n ; ~ ,", "procedure": "empty right $tail right $head right $n right ; right ~ right , end", "accepted": true}
+{"rule": "forward $head $n [ { $tail |", "procedure": "empty right $head right $n right [ right { right $tail right | end", "accepted": true}
+{"rule": "forward ; $tail $head $n ! )", "procedure": "empty right ; right $tail right $head right $n right ! right ) end", "accepted": true}
+{"rule": "forward + $head $n $tail } ]", "procedure": "empty right + right $head right $n right $tail right } right ] end", "accepted": true}
+{"rule": "forward $tail $head $n ] ( +", "procedure": "empty right $tail right $head right $n right ] right ( right + end", "accepted": true}
+{"rule": "forward $tail $head $n ] : ;", "procedure": "empty right $tail right $head right $n right ] right : right ; end", "accepted": true}
+{"rule": "forward $n $tail = + $head ,", "procedure": "empty right $n right $tail right = right + right $head right , end", "accepted": true}
+{"rule": "backward { ; $head $n $tail @", "procedure": "empty left @ left $tail left $n left $head left ; left { end", "accepted": true}
+{"rule": "backward { , $tail $head $n :", "procedure": "empty left : left $n left $head left $tail left , left { end", "accepted": true}
+{"rule": "forward $tail $head $n | @ )", "procedure": "empty right $tail right $head right $n right | right @ right ) end", "accepted": true}
+{"rule": "forward % = $tail $head $n +", "procedure": "empty right % right = right $tail right $head right $n right + end", "accepted": true}
+{"rule": "backward $tail $head $n ! [ ,", "procedure": "empty left , left [ left ! left $n left $head left $tail end", "accepted": true}
+{"rule": "forward ! $head $n $tail ] {", "procedure": "empty right ! right $head right $n right $tail right ] right { end", "accepted": true}
+{"rule": "backward { $tail % $head $n |", "procedure": "empty left | left $n left $head left % left $tail left { end", "accepted": true}
+{"rule": "forward , ) $head $n $tail =", "procedure": "empty right , right ) right $head right $n right $tail right = end", "accepted": true}
+{"rule": "backward $tail ] $head $n + =", "procedure": "empty left = left + left $n left $head left ] left $tail end", "accepted": true}
+{"rule": "forward , $tail $head $n ! =", "procedure": "empty right , right $tail right $head right $n right ! right = end", "accepted": true}
+{"rule": "backward $n $tail = + $head ~", "procedure": "empty left ~ left $head left + left = left $tail left $n end", "accepted": true}
+{"rule": "forward $n $tail { | $head (", "procedure": "empty right $n right $tail right { right | right $head right ( end", "accepted": true}
+{"rule": "backward $tail ) $head $n ! {", "procedure": "empty left { left ! left $n left $head left ) left $tail end", "accepted": true}
+{"rule": "backward $n $tail ] ( $head !", "procedure": "empty left ! left $head left ( left ] left $tail left $n end", "accepted": true}
+{"rule": "forward = $tail [ $head $n ~", "procedure": "empty right = right $tail right [ right $head right $n right ~ end", "accepted": true}
+{"rule": "forward $tail % $head $n ) @", "procedure": "empty right $tail right % right $head right $n right ) right @ end", "accepted": true}
+{"rule": "backward $tail $head $n ] | @", "procedure": "empty left @ left | left ] left $n left $head left $tail end", "accepted": true}
+{"rule": "forward ; $head $n $tail { !", "procedure": "empty right ; right $head right $n right $tail right { right ! end", "accepted": true}
+{"rule": "forward $n ! [ $tail $head |", "procedure": "empty right $n right ! right [ right $tail right $head right | end", "accepted": true}
+{"rule": "forward $n ! $tail [ $head |", "procedure": "empty right $n right ! right $tail right [ right $head right | end", "accepted": true}
+{"rule": "forward { , $head $n $tail )", "procedure": "empty right { right , right $head right $n right $tail right ) end", "accepted": true}
+{"rule": "backward } ) $head $n $tail ~", "procedure": "empty left ~ left $tail left $n left $head left ) left } end", "accepted": true}
+{"rule": "backward $n @ $tail | $head +", "procedure": "empty left + left $head left | left $tail left @ left $n end", "accepted": true}
+{"rule": "backward $n @ ! $tail $head )", "procedure": "empty left ) left $head left $tail left ! left @ left $n end", "accepted": true}
+{"rule": "forward $tail ] } $head $n :", "procedure": "empty right $tail right ] right } right $head right $n right : end", "accepted": true}
+{"rule": "backward $head $n { $tail | )", "procedure": "empty left ) left | left $tail left { left $n left $head end", "accepted": true}
+{"rule": "forward $head $n ] $tail { )", "procedure": "empty right $head right $n right ] right $tail right { right ) end", "accepted": true}
+{"rule": "forward $n | $tail ) $head ;", "procedure": "empty right $n right | right $tail right ) right $head right ; end", "accepted": true}
+{"rule": "backward $head $n = $tail % !", "procedure": "empty left ! left % left $tail left = left $n left $head end", "accepted": true}
+{"rule": "forward $n ! $tail @ $head ,", "procedure": "empty right $n right ! right $tail right @ right $head right , end", "accepted": true}
+{"rule": "backward $tail | ; $head $n (", "procedure": "empty left ( left $n left $head left ; left | left $tail end", "accepted": true}
+{"rule": "backward $head $n @ $tail ) }", "procedure": "empty left } left ) left $tail left @ left $n left $head end", "accepted": true}
+{"rule": "forward $n $tail , + $head }", "procedure": "empty right $n right $tail right , right + right $head right } end", "accepted": true}
+{"rule": "backward $n | $tail ~ $head {", "procedure": "empty left { left $head left ~ left $tail left | left $n end", "accepted": true}
+{"rule": "forward $tail $head $n } [ :", "procedure": "empty right $tail right $head right $n right } right [ right : end", "accepted": true}
+{"rule": "forward $tail ( , $head $n @", "procedure": "empty right $tail right ( right , right $head right $n right @ end", "accepted": true}
+{"rule": "backward $head $n $tail % ; (", "procedure": "empty left ( left ; left % left $tail left $n left $head end", "accepted": true}
+{"rule": "forward { $head $n $tail : @", "procedure": "empty right { right $head right $n right $tail right : right @ end", "accepted": true}
+{"rule": "backward { $tail ~ $head $n (", "procedure": "empty left ( left $n left $head left ~ left $tail left { end", "accepted": true}
+{"rule": "forward $tail ; ! $head $n (", "procedure": "empty right $tail right ; right ! right $head right $n right ( end", "accepted": true}
+{"rule": "backward $n ) @ $tail $head ~", "procedure": "empty left ~ left $head left $tail left @ left ) left $n end", "accepted": true}
+{"rule": "backward $n : @ $tail $head ]", "procedure": "empty left ] left $head left $tail left @ left : left $n end", "accepted": true}
+{"rule": "backward , $tail $head $n ( ;", "procedure": "empty left ; left ( left $n left $head left $tail left , end", "accepted": true}
+{"rule": "forward $n $tail + ; $head !", "procedure": "empty right $n right $tail right + right ; right $head right ! end", "accepted": true}
+{"rule": "forward $n { + $tail $head |", "procedure": "empty right $n right { right + right $tail right $head right | end", "accepted": true}
+{"rule": "backward : $tail ! $head $n +", "procedure": "empty left + left $n left $head left ! left $tail left : end", "accepted": true}
+{"rule": "forward $head $n $tail ( } %", "procedure": "empty right $head right $n right $tail right ( right } right % end", "accepted": true}
+{"rule": "backward = $tail $head $n + ~", "procedure": "empty left ~ left + left $n left $head left $tail left = end", "accepted": true}
+{"rule": "backward ] $tail $head $n { ~", "procedure": "empty left ~ left { left $n left $head left $tail left ] end", "accepted": true}
+{"rule": "forward $head $n , $tail | %", "procedure": "empty right $head right $n right , right $tail right | right % end", "accepted": true}
+{"rule": "forward @ $tail $head $n ~ )", "procedure": "empty right @ right $tail right $head right $n right ~ right ) end", "accepted": true}
+{"rule": "forward | $tail $head $n { (", "procedure": "empty right | right $tail right $head right $n right { right ( end", "accepted": true}
+{"rule": "forward ) $tail $head $n [ %", "procedure": "empty right ) right $tail right $head right $n right [ right % end", "accepted": true}
+{"rule": "forward $head $n % $tail | :", "procedure": "empty right $head right $n right % right $tail right | right : end", "accepted": true}
+{"rule": "forward , $head $n $tail % }", "procedure": "empty right , right $head right $n right $tail right % right } end", "accepted": true}
+{"rule": "forward $head $n $tail { ] ~", "procedure": "empty right $head right $n right $tail right { right ] right ~ end", "accepted": true}
+{"rule": "backward $tail @ + $head $n )", "procedure": "empty left ) left $n left $head left + left @ left $tail end", "accepted": true}
+{"rule": "forward $head $n $tail ; [ (", "procedure": "empty right $head right $n right $tail right ; right [ right ( end", "accepted": true}
+{"rule": "forward $tail ) % $head $n ;", "procedure": "empty right $tail right ) right % right $head right $n right ; end", "accepted": true}
+{"rule": "backward $tail } ) $head $n :", "procedure": "empty left : left $n left $head left ) left } left $tail end", "accepted": true}
+{"rule": "backward ] $head $n $tail { @", "procedure": "empty left @ left { left $tail left $n left $head left ] end", "accepted": true}
+{"rule": "forward $head $n $tail | ) [", "procedure": "empty right $head right $n right $tail right | right ) right [ end", "accepted": true}
+{"rule": "forward $tail $head $n | ~ }", "procedure": "empty right $tail right $head right $n right | right ~ right } end", "accepted": true}
+{"rule": "backward $n [ : $tail $head %", "procedure": "empty left % left $head left $tail left : left [ left $n end", "accepted": true}
+{"rule": "backward ! @ $head $n $tail ~", "procedure": "empty left ~ left $tail left $n left $head left @ left ! end", "accepted": true}
+{"rule": "forward $tail ; ] $head $n ~", "procedure": "empty right $tail right ; right ] right $head right $n right ~ end", "accepted": true}
+{"rule": "forward $n } $tail ! $head %", "procedure": "empty right $n right } right $tail right ! right $head right % end", "accepted": true}
+{"rule": "backward $head $n $tail ( + ~", "procedure": "empty left ~ left + left ( left $tail left $n left $head end", "accepted": true}
+{"rule": "forward $n | $tail , $head {", "procedure": "empty right $n right | right $tail right , right $head right { end", "accepted": true}
+{"rule": "forward $tail $head $n ; [ (", "procedure": "empty right $tail right $head right $n right ; right [ right ( end", "accepted": true}
+{"rule": "forward $head $n $tail ) } %", "procedure": "empty right $head right $n right $tail right ) right } right % end", "accepted": true}
+{"rule": "forward $head $n + } $tail ;", "procedure": "empty right $head right $n right + right } right $tail right ; end", "accepted": true}
+{"rule": "forward $tail $head $n % ~ [", "procedure": "empty right $tail right $head right $n right % right ~ right [ end", "accepted": true}
+{"rule": "forward $n $tail ~ ! $head )", "procedure": "empty right $n right $tail right ~ right ! right $head right ) end", "accepted": true}
+{"rule": "backward $tail | $head $n ) (", "procedure": "empty left ( left ) left $n left $head left | left $tail end", "accepted": true}
+{"rule": "forward $n = @ $tail $head )", "procedure": "empty right $n right = right @ right $tail right $head right ) end", "accepted": true}
+{"rule": "forward $n ! $tail ~ $head )", "procedure": "empty right $n right ! right $tail right ~ right $head right ) end", "accepted": true}
+{"rule": "forward $tail $head $n ] } ;", "procedure": "empty right $tail right $head right $n right ] right } right ; end", "accepted": true}
+{"rule": "backward $head $n | $tail ; @", "procedure": "empty left @ left ; left $tail left | left $n left $head end", "accepted": true}
+{"rule": "backward $n ) $tail , $head +", "procedure": "empty left + left $head left , left $tail left ) left $n end", "accepted": true}
+{"rule": "forward $tail + ~ $head $n |", "procedure": "empty right $tail right + right ~ right $head right $n right | end", "accepted": true}
+{"rule": "forward + $head $n $tail ( ;", "procedure": "empty right + right $head right $n right $tail right ( right ; end", "accepted": true}
+{"rule": "backward $tail @ $head $n ) =", "procedure": "empty left = left ) left $n left $head left @ left $tail end", "accepted": true}
+{"rule": "backward $head $n $tail { ! [", "procedure": "empty left [ left ! left { left $tail left $n left $head end", "accepted": true}
+{"rule": "backward $tail : ] $head $n +", "procedure": "empty left + left $n left $head left ] left : left $tail end", "accepted": true}
+{"rule": "backward $n : $tail , $head {", "procedure": "empty left { left $head left , left $tail left : left $n end", "accepted": true}
+{"rule": "backward ~ $tail @ $head $n +", "procedure": "empty left + left $n left $head left @ left $tail left ~ end", "accepted": true}
+{"rule": "forward { $head $n $tail ; @", "procedure": "empty right { right $head right $n right $tail right ; right @ end", "accepted": true}
+{"rule": "backward $head $n ) = $tail (", "procedure": "empty left ( left $tail left = left ) left $n left $head end", "accepted": true}
+{"rule": "forward $tail $head $n ( | ~", "procedure": "empty right $tail right $head right $n right ( right | right ~ end", "accepted": true}
+{"rule": "forward $head $n $tail { ( }", "procedure": "empty right $head right $n right $tail right { right ( right } end", "accepted": true}
+{"rule": "backward $tail $head $n @ | :", "procedure": "empty left : left | left @ left $n left $head left $tail end", "accepted": true}
+{"rule": "backward $tail ] $head $n } +", "procedure": "empty left + left } left $n left $head left ] left $tail end", "accepted": true}
+{"rule": "backward | ] $head $n $tail ;", "procedure": "empty left ; left $tail left $n left $head left ] left | end", "accepted": true}
+{"rule": "backward $n $tail { } $head !", "procedure": "empty left ! left $head left } left { left $tail left $n end", "accepted": true}
+{"rule": "forward $tail $head $n : ! [", "procedure": "empty right $tail right $head right $n right : right ! right [ end", "accepted": true}
+{"rule": "forward } $tail + $head $n :", "procedure": "empty right } right $tail right + right $head right $n right : end", "accepted": true}
+{"rule": "backward $tail ; ~ $head $n :", "procedure": "empty left : left $n left $head left ~ left ; left $tail end", "accepted": true}
+{"rule": "backward $tail $head $n ~ , @", "procedure": "empty left @ left , left ~ left $n left $head left $tail end", "accepted": true}
+{"rule": "forward $tail + ! $head $n (", "procedure": "empty right $tail right + right ! right $head right $n right ( end", "accepted": true}
+{"rule": "forward ) @ $tail $head $n ;", "procedure": "empty right ) right @ right $tail right $head right $n right ; end", "accepted": true}
+{"rule": "forward $head $n $tail + ( [", "procedure": "empty right $head right $n right $tail right + right ( right [ end", "accepted": true}
+{"rule": "backward $tail [ $head $n { (", "procedure": "empty left ( left { left $n left $head left [ left $tail end", "accepted": true}
+{"rule": "forward $head $n $tail ~ + ;", "procedure": "empty right $head right $n right $tail right ~ right + right ; end", "accepted": true}
+{"rule": "backward $head $n $tail = ; [", "procedure": "empty left [ left ; left = left $tail left $n left $head end", "accepted": true}
+{"rule": "backward $tail : ! $head $n (", "procedure": "empty left ( left $n left $head left ! left : left $tail end", "accepted": true}
+{"rule": "forward $head $n % $tail ! ;", "procedure": "empty right $head right $n right % right $tail right ! right ; end", "accepted": true}
+{"rule": "forward | $head $n , $tail (", "procedure": "empty right | right $head right $n right , right $tail right ( end", "accepted": true}
+{"rule": "forward @ $head $n $tail [ |", "procedure": "empty right @ right $head right $n right $tail right [ right | end", "accepted": true}
+{"rule": "forward $head $n : $tail } ;", "procedure": "empty right $head right $n right : right $tail right } right ; end", "accepted": true}
+{"rule": "forward $n ; % $tail $head +", "procedure": "empty right $n right ; right % right $tail right $head right + end", "accepted": true}
+{"rule": "backward $head $n $tail + | %", "procedure": "empty left % left | left + left $tail left $n left $head end", "accepted": true}
+{"rule": "forward | ~ $head $n $tail ]", "procedure": "empty right | right ~ right $head right $n right $tail right ] end", "accepted": true}
+{"rule": "backward + $head $n $tail ~ ;", "procedure": "empty left ; left ~ left $tail left $n left $head left + end", "accepted": true}
+{"rule": "backward , $head $n % $tail |", "procedure": "empty left | left $tail left % left $n left $head left , end", "accepted": true}
+{"rule": "forward ( $head $n $tail @ ;", "procedure": "empty right ( right $head right $n right $tail right @ right ; end", "accepted": true}
+{"rule": "backward [ $tail $head $n @ ;", "procedure": "empty left ; left @ left $n left $head left $tail left [ end", "accepted": true}
+{"rule": "backward [ $head $n $tail = (", "procedure": "empty left ( left = left $tail left $n left $head left [ end", "accepted": true}
+{"rule": "forward $head $n $tail ~ ) [", "procedure": "empty right $head right $n right $tail right ~ right ) right [ end", "accepted": true}
+{"rule": "backward ! } $head $n $tail :", "procedure": "empty left : left $tail left $n left $head left } left ! end", "accepted": true}
+{"rule": "forward $n : ( $tail $head [", "procedure": "empty right $n right : right ( right $tail right $head right [ end", "accepted": true}
+{"rule": "backward $head $n $tail ; + ,", "procedure": "empty left , left + left ; left $tail left $n left $head end", "accepted": true}
+{"rule": "backward $tail = ( $head $n @", "procedure": "empty left @ left $n left $head left ( left = left $tail end", "accepted": true}
+{"rule": "backward ; $head $n : $tail {", "procedure": "empty left { left $tail left : left $n left $head left ; end", "accepted": true}
+{"rule": "backward ! + $tail $head $n |", "procedure": "empty left | left $n left $head left $tail left + left ! end", "accepted": true}
+{"rule": "forward , $tail $head $n : +", "procedure": "empty right , right $tail right $head right $n right : right + end", "accepted": true}
+{"rule": "backward $tail $head $n ~ | :", "procedure": "empty left : left | left ~ left $n left $head left $tail end", "accepted": true}
+{"rule": "forward ! $head $n $tail { }", "procedure": "empty right ! right $head right $n right $tail right { right } end", "accepted": true}
+{"rule": "forward | $tail $head $n = ~", "procedure": "empty right | right $tail right $head right $n right = right ~ end", "accepted": true}
+{"rule": "backward $head $n [ = $tail }", "procedure": "empty left } left $tail left = left [ left $n left $head end", "accepted": true}
+{"rule": "forward $tail = | $head $n }", "procedure": "empty right $tail right = right | right $head right $n right } end", "accepted": true}
+{"rule": "backward : $tail $head $n ( ;", "procedure": "empty left ; left ( left $n left $head left $tail left : end", "accepted": true}
+{"rule": "backward $tail | $head $n ~ ;", "procedure": "empty left ; left ~ left $n left $head left | left $tail end", "accepted": true}
+{"rule": "forward + $tail @ $head $n %", "procedure": "empty right + right $tail right @ right $head right $n right % end", "accepted": true}
+{"rule": "forward $tail $head $n , ) }", "procedure": "empty right $tail right $head right $n right , right ) right } end", "accepted": true}
+{"rule": "forward $head $n [ + $tail |", "procedure": "empty right $head right $n right [ right + right $tail right | end", "accepted": true}
+{"rule": "forward % $tail , $head $n +", "procedure": "empty right % right $tail right , right $head right $n right + end", "accepted": true}
+{"rule": "forward [ $tail $head $n ; |", "procedure": "empty right [ right $tail right $head right $n right ; right | end", "accepted": true}
+{"rule": "backward $n $tail ] { $head }", "procedure": "empty left } left $head left { left ] left $tail left $n end", "accepted": true}
+{"rule": "forward $head $n } $tail ) |", "procedure": "empty right $head right $n right } right $tail right ) right | end", "accepted": true}
+{"rule": "backward $tail @ } $head $n ,", "procedure": "empty left , left $n left $head left } left @ left $tail end", "accepted": true}
+{"rule": "backward $head $n ~ } $tail =", "procedure": "empty left = left $tail left } left ~ left $n left $head end", "accepted": true}
+{"rule": "backward $tail @ [ $head $n }", "procedure": "empty left } left $n left $head left [ left @ left $tail end", "accepted": true}
+{"rule": "backward | + $tail $head $n }", "procedure": "empty left } left $n left $head left $tail left + left | end", "accepted": true}
+{"rule": "backward ~ $head $n $tail | %", "procedure": "empty left % left | left $tail left $n left $head left ~ end", "accepted": true}
+{"rule": "forward $head $n $tail + { @", "procedure": "empty right $head right $n right $tail right + right { right @ end", "accepted": true}
+{"rule": "backward @ $tail ~ $head $n }", "procedure": "empty left } left $n left $head left ~ left $tail left @ end", "accepted": true}
+{"rule": "backward , $tail $head $n @ [", "procedure": "empty left [ left @ left $n left $head left $tail left , end", "accepted": true}
+{"rule": "forward $head $n % } $tail !", "procedure": "empty right $head right $n right % right } right $tail right ! end", "accepted": true}
+{"rule": "forward $head $n ; $tail | [", "procedure": "empty right $head right $n right ; right $tail right | right [ end", "accepted": true}
+{"rule": "forward $head $n ! | $tail [", "procedure": "empty right $head right $n right ! right | right $tail right [ end", "accepted": true}
+{"rule": "backward $n $tail @ % $head |", "procedure": "empty left | left $head left % left @ left $tail left $n end", "accepted": true}
+{"rule": "backward [ $head $n $tail , :", "procedure": "empty left : left , left $tail left $n left $head left [ end", "accepted": true}
+{"rule": "forward $tail ) ( $head $n [", "procedure": "empty right $tail right ) right ( right $head right $n right [ end", "accepted": true}
+{"rule": "backward ] $tail ; $head $n )", "procedure": "empty left ) left $n left $head left ; left $tail left ] end", "accepted": true}
+{"rule": "forward $tail ; $head $n % ,", "procedure": "empty right $tail right ; right $head right $n right % right , end", "accepted": true}
+{"rule": "forward $head $n ( { $tail ;", "procedure": "empty right $head right $n right ( right { right $tail right ; end", "accepted": true}
+{"rule": "backward + @ $head $n $tail )", "procedure": "empty left ) left $tail left $n left $head left @ left + end", "accepted": true}
+{"rule": "forward $n , $tail ( $head )", "procedure": "empty right $n right , right $tail right ( right $head right ) end", "accepted": true}
+{"rule": "forward @ $tail : $head $n %", "procedure": "empty right @ right $tail right : right $head right $n right % end", "accepted": true}
+{"rule": "backward $tail $head $n ] [ %", "procedure": "empty left % left [ left ] left $n left $head left $tail end", "accepted": true}
+{"rule": "backward $tail $head $n ! % ,", "procedure": "empty left , left % left ! left $n left $head left $tail end", "accepted": true}
+{"rule": "forward $n | @ $tail $head ;", "procedure": "empty right $n right | right @ right $tail right $head right ; end", "accepted": true}
+{"rule": "backward $head $n ] $tail [ )", "procedure": "empty left ) left [ left $tail left ] left $n left $head end", "accepted": true}
+{"rule": "forward $n $tail ~ @ $head !", "procedure": "empty right $n right $tail right ~ right @ right $head right ! end", "accepted": true}
+{"rule": "forward { ; $tail $head $n :", "procedure": "empty right { right ; right $tail right $head right $n right : end", "accepted": true}
+{"rule": "forward { $head $n $tail | ~", "procedure": "empty right { right $head right $n right $tail right | right ~ end", "accepted": true}
+{"rule": "forward $tail + $head $n ) ]", "procedure": "empty right $tail right + right $head right $n right ) right ] end", "accepted": true}
+{"rule": "backward $n = $tail ; $head +", "procedure": "empty left + left $head left ; left $tail left = left $n end", "accepted": true}
+{"rule": "forward | $head $n $tail { %", "procedure": "empty right | right $head right $n right $tail right { right % end", "accepted": true}
+{"rule": "backward $n ] $tail @ $head |", "procedure": "empty left | left $head left @ left $tail left ] left $n end", "accepted": true}
+{"rule": "forward $tail ; $head $n { !", "procedure": "empty right $tail right ; right $head right $n right { right ! end", "accepted": true}
+{"rule": "forward $head $n % $tail } ~", "procedure": "empty right $head right $n right % right $tail right } right ~ end", "accepted": true}
+{"rule": "backward $head $n @ $tail ( [", "procedure": "empty left [ left ( left $tail left @ left $n left $head end", "accepted": true}
+{"rule": "backward $n ) $tail | $head %", "procedure": "empty left % left $head left | left $tail left ) left $n end", "accepted": true}
+{"rule": "backward $n ; ] $tail $head @", "procedure": "empty left @ left $head left $tail left ] left ; left $n end", "accepted": true}
+{"rule": "forward $tail ; , $head $n ~", "procedure": "empty right $tail right ; right , right $head right $n right ~ end", "accepted": true}
+{"rule": "forward $head $n $tail ; ) {", "procedure": "empty right $head right $n right $tail right ; right ) right { end", "accepted": true}
+{"rule": "forward { , $tail $head $n :", "procedure": "empty right { right , right $tail right $head right $n right : end", "accepted": true}
+{"rule": "backward $tail = ~ $head $n :", "procedure": "empty left : left $n left $head left ~ left = left $tail end", "accepted": true}
+{"rule": "forward $n @ $tail ! $head :", "procedure": "empty right $n right @ right $tail right ! right $head right : end", "accepted": true}
+{"rule": "backward $tail + ! $head $n |", "procedure": "empty left | left $n left $head left ! left + left $tail end", "accepted": true}
+{"rule": "backward % | $tail $head $n +", "procedure": "empty left + left $n left $head left $tail left | left % end", "accepted": true}
+{"rule": "backward $n $tail + = $head !", "procedure": "empty left ! left $head left = left + left $tail left $n end", "accepted": true}
+{"rule": "forward + $tail % $head $n ;", "procedure": "empty right + right $tail right % right $head right $n right ; end", "accepted": true}
+{"rule": "forward ( ) $head $n $tail |", "procedure": "empty right ( right ) right $head right $n right $tail right | end", "accepted": true}
+{"rule": "nest $n $inner $head $tail )", "procedure": "input left $n right $head right $tail right ) end", "accepted": true}
+{"rule": "nest $n $inner ) $tail $head", "procedure": "input left $n right ) right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner ) $head $tail", "procedure": "input left $n right ) right $head right $tail end", "accepted": true}
+{"rule": "nest $n ) $inner $head $tail", "procedure": "input left ) left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head $tail (", "procedure": "input left $n right $head right $tail right ( end", "accepted": true}
+{"rule": "nest $n [ $inner $head $tail", "procedure": "input left [ left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n @ $inner $tail $head", "procedure": "input left @ left $n right $tail right $head end", "accepted": true}
+{"rule": "nest $n ] $inner $tail $head", "procedure": "input left ] left $n right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner , $tail $head", "procedure": "input left $n right , right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $tail $head %", "procedure": "input left $n right $tail right $head right % end", "accepted": true}
+{"rule": "nest $n ] $inner $head $tail", "procedure": "input left ] left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head $tail ,", "procedure": "input left $n right $head right $tail right , end", "accepted": true}
+{"rule": "nest $n $inner $tail % $head", "procedure": "input left $n right $tail right % right $head end", "accepted": true}
+{"rule": "nest $n $inner $tail $head ]", "procedure": "input left $n right $tail right $head right ] end", "accepted": true}
+{"rule": "nest $n = $inner $head $tail", "procedure": "input left = left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head ( $tail", "procedure": "input left $n right $head right ( right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail ) $head", "procedure": "input left $n right $tail right ) right $head end", "accepted": true}
+{"rule": "nest $n $inner $tail @ $head", "procedure": "input left $n right $tail right @ right $head end", "accepted": true}
+{"rule": "nest $n : $inner $tail $head", "procedure": "input left : left $n right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner } $head $tail", "procedure": "input left $n right } right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head [ $tail", "procedure": "input left $n right $head right [ right $tail end", "accepted": true}
+{"rule": "nest $n $inner : $tail $head", "procedure": "input left $n right : right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $head % $tail", "procedure": "input left $n right $head right % right $tail end", "accepted": true}
+{"rule": "nest ) $n $inner $tail $head", "procedure": "input left $n left ) right $tail right $head end", "accepted": true}
+{"rule": "nest , $n $inner $head $tail", "procedure": "input left $n left , right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail ; $head", "procedure": "input left $n right $tail right ; right $head end", "accepted": true}
+{"rule": "nest $n $inner $head $tail :", "procedure": "input left $n right $head right $tail right : end", "accepted": true}
+{"rule": "nest $n ! $inner $head $tail", "procedure": "input left ! left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail $head ~", "procedure": "input left $n right $tail right $head right ~ end", "accepted": true}
+{"rule": "nest $n ; $inner $head $tail", "procedure": "input left ; left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n ; $inner $tail $head", "procedure": "input left ; left $n right $tail right $head end", "accepted": true}
+{"rule": "nest $n } $inner $head $tail", "procedure": "input left } left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head ! $tail", "procedure": "input left $n right $head right ! right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head ; $tail", "procedure": "input left $n right $head right ; right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail $head ;", "procedure": "input left $n right $tail right $head right ; end", "accepted": true}
+{"rule": "nest $n $inner $tail ! $head", "procedure": "input left $n right $tail right ! right $head end", "accepted": true}
+{"rule": "nest $n $inner $head $tail +", "procedure": "input left $n right $head right $tail right + end", "accepted": true}
+{"rule": "nest $n $inner | $head $tail", "procedure": "input left $n right | right $head right $tail end", "accepted": true}
+{"rule": "nest + $n $inner $tail $head", "procedure": "input left $n left + right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner ( $tail $head", "procedure": "input left $n right ( right $tail right $head end", "accepted": true}
+{"rule": "nest $n { $inner $head $tail", "procedure": "input left { left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head $tail %", "procedure": "input left $n right $head right $tail right % end", "accepted": true}
+{"rule": "nest $n $inner $head $tail |", "procedure": "input left $n right $head right $tail right | end", "accepted": true}
+{"rule": "nest $n $inner $tail } $head", "procedure": "input left $n right $tail right } right $head end", "accepted": true}
+{"rule": "nest $n $inner [ $head $tail", "procedure": "input left $n right [ right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head ) $tail", "procedure": "input left $n right $head right ) right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail $head ,", "procedure": "input left $n right $tail right $head right , end", "accepted": true}
+{"rule": "nest $n $inner $tail $head }", "procedure": "input left $n right $tail right $head right } end", "accepted": true}
+{"rule": "nest $n $inner ; $tail $head", "procedure": "input left $n right ; right $tail right $head end", "accepted": true}
+{"rule": "nest ] $n $inner $tail $head", "procedure": "input left $n left ] right $tail right $head end", "accepted": true}
+{"rule": "nest [ $n $inner $head $tail", "procedure": "input left $n left [ right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner = $head $tail", "procedure": "input left $n right = right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail $head [", "procedure": "input left $n right $tail right $head right [ end", "accepted": true}
+{"rule": "nest $n ) $inner $tail $head", "procedure": "input left ) left $n right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $tail $head @", "procedure": "input left $n right $tail right $head right @ end", "accepted": true}
+{"rule": "nest ! $n $inner $tail $head", "procedure": "input left $n left ! right $tail right $head end", "accepted": true}
+{"rule": "nest = $n $inner $tail $head", "procedure": "input left $n left = right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $head $tail ]", "procedure": "input left $n right $head right $tail right ] end", "accepted": true}
+{"rule": "nest : $n $inner $tail $head", "procedure": "input left $n left : right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $head + $tail", "procedure": "input left $n right $head right + right $tail end", "accepted": true}
+{"rule": "nest $n ~ $inner $head $tail", "procedure": "input left ~ left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail $head |", "procedure": "input left $n right $tail right $head right | end", "accepted": true}
+{"rule": "nest $n ! $inner $tail $head", "procedure": "input left ! left $n right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $head $tail =", "procedure": "input left $n right $head right $tail right = end", "accepted": true}
+{"rule": "nest $n $inner } $tail $head", "procedure": "input left $n right } right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $tail + $head", "procedure": "input left $n right $tail right + right $head end", "accepted": true}
+{"rule": "nest $n $inner + $head $tail", "procedure": "input left $n right + right $head right $tail end", "accepted": true}
+{"rule": "nest $n + $inner $head $tail", "procedure": "input left + left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail $head )", "procedure": "input left $n right $tail right $head right ) end", "accepted": true}
+{"rule": "nest @ $n $inner $tail $head", "procedure": "input left $n left @ right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $head $tail ;", "procedure": "input left $n right $head right $tail right ; end", "accepted": true}
+{"rule": "nest $n $inner @ $tail $head", "procedure": "input left $n right @ right $tail right $head end", "accepted": true}
+{"rule": "nest ; $n $inner $tail $head", "procedure": "input left $n left ; right $tail right $head end", "accepted": true}
+{"rule": "nest $n ; } $inner $head $tail", "procedure": "input left } left ; left $n right $head right $tail end", "accepted": true}
+{"rule": "nest | { $n $inner $head $tail", "procedure": "input left $n left { left | right $head right $tail end", "accepted": true}
+{"rule": "nest $n + $inner $head : $tail", "procedure": "input left + left $n right $head right : right $tail end", "accepted": true}
+{"rule": "nest $n $inner ; ~ $tail $head", "procedure": "input left $n right ; right ~ right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner { $head } $tail", "procedure": "input left $n right { right $head right } right $tail end", "accepted": true}
+{"rule": "nest $n $inner ~ @ $tail $head", "procedure": "input left $n right ~ right @ right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner [ $tail $head ,", "procedure": "input left $n right [ right $tail right $head right , end", "accepted": true}
+{"rule": "nest , $n $inner $tail $head =", "procedure": "input left $n left , right $tail right $head right = end", "accepted": true}
+{"rule": "nest ~ $n $inner % $head $tail", "procedure": "input left $n left ~ right % right $head right $tail end", "accepted": true}
+{"rule": "nest $n ( $inner $head , $tail", "procedure": "input left ( left $n right $head right , right $tail end", "accepted": true}
+{"rule": "nest $n : $inner $tail $head ~", "procedure": "input left : left $n right $tail right $head right ~ end", "accepted": true}
+{"rule": "nest $n $inner $head { = $tail", "procedure": "input left $n right $head right { right = right $tail end", "accepted": true}
+{"rule": "nest $n , $inner ! $head $tail", "procedure": "input left , left $n right ! right $head right $tail end", "accepted": true}
+{"rule": "nest } $n $inner % $tail $head", "procedure": "input left $n left } right % right $tail right $head end", "accepted": true}
+{"rule": "nest ; + $n $inner $head $tail", "procedure": "input left $n left + left ; right $head right $tail end", "accepted": true}
+{"rule": "nest { $n $inner $head $tail |", "procedure": "input left $n left { right $head right $tail right | end", "accepted": true}
+{"rule": "nest $n { $inner $tail $head %", "procedure": "input left { left $n right $tail right $head right % end", "accepted": true}
+{"rule": "nest { $n ~ $inner $tail $head", "procedure": "input left ~ left $n left { right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner : [ $tail $head", "procedure": "input left $n right : right [ right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner @ = $tail $head", "procedure": "input left $n right @ right = right $tail right $head end", "accepted": true}
+{"rule": "nest [ $n $inner $head , $tail", "procedure": "input left $n left [ right $head right , right $tail end", "accepted": true}
+{"rule": "nest $n $inner % $tail ( $head", "procedure": "input left $n right % right $tail right ( right $head end", "accepted": true}
+{"rule": "nest $n ] $inner $head + $tail", "procedure": "input left ] left $n right $head right + right $tail end", "accepted": true}
+{"rule": "nest $n : $inner $head $tail ;", "procedure": "input left : left $n right $head right $tail right ; end", "accepted": true}
+{"rule": "nest $n $inner : $head % $tail", "procedure": "input left $n right : right $head right % right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head = ] $tail", "procedure": "input left $n right $head right = right ] right $tail end", "accepted": true}
+{"rule": "nest @ $n $inner [ $head $tail", "procedure": "input left $n left @ right [ right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head ( { $tail", "procedure": "input left $n right $head right ( right { right $tail end", "accepted": true}
+{"rule": "nest $n $inner [ $head $tail (", "procedure": "input left $n right [ right $head right $tail right ( end", "accepted": true}
+{"rule": "nest $n $inner : $head | $tail", "procedure": "input left $n right : right $head right | right $tail end", "accepted": true}
+{"rule": "nest $n ) $inner $tail = $head", "procedure": "input left ) left $n right $tail right = right $head end", "accepted": true}
+{"rule": "nest $n : $inner } $head $tail", "procedure": "input left : left $n right } right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner = $tail + $head", "procedure": "input left $n right = right $tail right + right $head end", "accepted": true}
+{"rule": "nest $n $inner , $head % $tail", "procedure": "input left $n right , right $head right % right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head : + $tail", "procedure": "input left $n right $head right : right + right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head = [ $tail", "procedure": "input left $n right $head right = right [ right $tail end", "accepted": true}
+{"rule": "nest ! $n $inner $tail $head ,", "procedure": "input left $n left ! right $tail right $head right , end", "accepted": true}
+{"rule": "nest % $n ( $inner $tail $head", "procedure": "input left ( left $n left % right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $tail $head ) ;", "procedure": "input left $n right $tail right $head right ) right ; end", "accepted": true}
+{"rule": "nest $n , $inner $head @ $tail", "procedure": "input left , left $n right $head right @ right $tail end", "accepted": true}
+{"rule": "nest $n ) $inner $tail ; $head", "procedure": "input left ) left $n right $tail right ; right $head end", "accepted": true}
+{"rule": "nest $n ) @ $inner $tail $head", "procedure": "input left @ left ) left $n right $tail right $head end", "accepted": true}
+{"rule": "nest $n } $inner $head ; $tail", "procedure": "input left } left $n right $head right ; right $tail end", "accepted": true}
+{"rule": "nest $n { $inner $tail ! $head", "procedure": "input left { left $n right $tail right ! right $head end", "accepted": true}
+{"rule": "nest ; $n $inner $head $tail %", "procedure": "input left $n left ; right $head right $tail right % end", "accepted": true}
+{"rule": "nest ; $n $inner ] $tail $head", "procedure": "input left $n left ; right ] right $tail right $head end", "accepted": true}
+{"rule": "nest ] $n ( $inner $head $tail", "procedure": "input left ( left $n left ] right $head right $tail end", "accepted": true}
+{"rule": "nest = [ $n $inner $head $tail", "procedure": "input left $n left [ left = right $head right $tail end", "accepted": true}
+{"rule": "nest $n : $inner ] $head $tail", "procedure": "input left : left $n right ] right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner } , $tail $head", "procedure": "input left $n right } right , right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner [ $tail $head ;", "procedure": "input left $n right [ right $tail right $head right ; end", "accepted": true}
+{"rule": "nest [ $n ) $inner $head $tail", "procedure": "input left ) left $n left [ right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail ( { $head", "procedure": "input left $n right $tail right ( right { right $head end", "accepted": true}
+{"rule": "nest ) $n $inner $head $tail ~", "procedure": "input left $n left ) right $head right $tail right ~ end", "accepted": true}
+{"rule": "nest $n $inner [ ( $head $tail", "procedure": "input left $n right [ right ( right $head right $tail end", "accepted": true}
+{"rule": "nest + $n $inner $head % $tail", "procedure": "input left $n left + right $head right % right $tail end", "accepted": true}
+{"rule": "nest $n $inner ~ $tail ! $head", "procedure": "input left $n right ~ right $tail right ! right $head end", "accepted": true}
+{"rule": "nest $n $inner $tail $head } ,", "procedure": "input left $n right $tail right $head right } right , end", "accepted": true}
+{"rule": "nest $n $inner : $head ] $tail", "procedure": "input left $n right : right $head right ] right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head [ ; $tail", "procedure": "input left $n right $head right [ right ; right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head ~ [ $tail", "procedure": "input left $n right $head right ~ right [ right $tail end", "accepted": true}
+{"rule": "nest $n $inner % [ $tail $head", "procedure": "input left $n right % right [ right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner ; $tail [ $head", "procedure": "input left $n right ; right $tail right [ right $head end", "accepted": true}
+{"rule": "nest { ! $n $inner $tail $head", "procedure": "input left $n left ! left { right $tail right $head end", "accepted": true}
+{"rule": "nest ] $n $inner $head + $tail", "procedure": "input left $n left ] right $head right + right $tail end", "accepted": true}
+{"rule": "nest $n ! $inner $tail $head ;", "procedure": "input left ! left $n right $tail right $head right ; end", "accepted": true}
+{"rule": "nest } $n $inner $head $tail ~", "procedure": "input left $n left } right $head right $tail right ~ end", "accepted": true}
+{"rule": "nest $n $inner $head $tail % @", "procedure": "input left $n right $head right $tail right % right @ end", "accepted": true}
+{"rule": "nest = $n $inner $head % $tail", "procedure": "input left $n left = right $head right % right $tail end", "accepted": true}
+{"rule": "nest { $n ( $inner $tail $head", "procedure": "input left ( left $n left { right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $head ) ; $tail", "procedure": "input left $n right $head right ) right ; right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail ~ % $head", "procedure": "input left $n right $tail right ~ right % right $head end", "accepted": true}
+{"rule": "nest $n $inner | % $head $tail", "procedure": "input left $n right | right % right $head right $tail end", "accepted": true}
+{"rule": "nest @ $n $inner { $head $tail", "procedure": "input left $n left @ right { right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner + = $head $tail", "procedure": "input left $n right + right = right $head right $tail end", "accepted": true}
+{"rule": "nest { $n $inner | $tail $head", "procedure": "input left $n left { right | right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner ] ~ $tail $head", "procedure": "input left $n right ] right ~ right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $tail $head | ]", "procedure": "input left $n right $tail right $head right | right ] end", "accepted": true}
+{"rule": "nest $n $inner $tail ; ] $head", "procedure": "input left $n right $tail right ; right ] right $head end", "accepted": true}
+{"rule": "nest $n $inner ( $tail $head @", "procedure": "input left $n right ( right $tail right $head right @ end", "accepted": true}
+{"rule": "nest $n { ! $inner $head $tail", "procedure": "input left ! left { left $n right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail @ $head {", "procedure": "input left $n right $tail right @ right $head right { end", "accepted": true}
+{"rule": "nest = , $n $inner $tail $head", "procedure": "input left $n left , left = right $tail right $head end", "accepted": true}
+{"rule": "nest : $n $inner | $tail $head", "procedure": "input left $n left : right | right $tail right $head end", "accepted": true}
+{"rule": "nest { $n $inner ) $tail $head", "procedure": "input left $n left { right ) right $tail right $head end", "accepted": true}
+{"rule": "nest ) $n $inner | @ $tail $head", "procedure": "input left $n left ) right | right @ right $tail right $head end", "accepted": true}
+{"rule": "nest ] $n $inner $head $tail ; :", "procedure": "input left $n left ] right $head right $tail right ; right : end", "accepted": true}
+{"rule": "nest $n $inner $tail | $head { :", "procedure": "input left $n right $tail right | right $head right { right : end", "accepted": true}
+{"rule": "nest $n { @ % $inner $tail $head", "procedure": "input left % left @ left { left $n right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner $tail , ( $head ;", "procedure": "input left $n right $tail right , right ( right $head right ; end", "accepted": true}
+{"rule": "nest , $n $inner $tail + $head !", "procedure": "input left $n left , right $tail right + right $head right ! end", "accepted": true}
+{"rule": "nest ) @ $n $inner $tail $head |", "procedure": "input left $n left @ left ) right $tail right $head right | end", "accepted": true}
+{"rule": "nest $n $inner , $head : ( $tail", "procedure": "input left $n right , right $head right : right ( right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head [ ] $tail }", "procedure": "input left $n right $head right [ right ] right $tail right } end", "accepted": true}
+{"rule": "nest $n ) , $inner $tail ! $head", "procedure": "input left , left ) left $n right $tail right ! right $head end", "accepted": true}
+{"rule": "nest $n $inner $tail , ( ] $head", "procedure": "input left $n right $tail right , right ( right ] right $head end", "accepted": true}
+{"rule": "nest $n : % $inner [ $tail $head", "procedure": "input left % left : left $n right [ right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner ; ~ $head $tail )", "procedure": "input left $n right ; right ~ right $head right $tail right ) end", "accepted": true}
+{"rule": "nest $n [ $inner $tail ( % $head", "procedure": "input left [ left $n right $tail right ( right % right $head end", "accepted": true}
+{"rule": "nest $n [ ~ $inner $head ; $tail", "procedure": "input left ~ left [ left $n right $head right ; right $tail end", "accepted": true}
+{"rule": "nest $n $inner ~ ( $head $tail }", "procedure": "input left $n right ~ right ( right $head right $tail right } end", "accepted": true}
+{"rule": "nest $n $inner ] $tail % [ $head", "procedure": "input left $n right ] right $tail right % right [ right $head end", "accepted": true}
+{"rule": "nest $n $inner ] @ + $head $tail", "procedure": "input left $n right ] right @ right + right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head , $tail ] !", "procedure": "input left $n right $head right , right $tail right ] right ! end", "accepted": true}
+{"rule": "nest [ % $n $inner $tail $head ;", "procedure": "input left $n left % left [ right $tail right $head right ; end", "accepted": true}
+{"rule": "nest $n ( $inner , $head ] $tail", "procedure": "input left ( left $n right , right $head right ] right $tail end", "accepted": true}
+{"rule": "nest : , $n $inner $tail + $head", "procedure": "input left $n left , left : right $tail right + right $head end", "accepted": true}
+{"rule": "nest $n $inner [ $tail $head ! ]", "procedure": "input left $n right [ right $tail right $head right ! right ] end", "accepted": true}
+{"rule": "nest $n $inner $tail = ) ! $head", "procedure": "input left $n right $tail right = right ) right ! right $head end", "accepted": true}
+{"rule": "nest $n : ] $inner $tail $head ~", "procedure": "input left ] left : left $n right $tail right $head right ~ end", "accepted": true}
+{"rule": "nest @ $n ! $inner $tail $head |", "procedure": "input left ! left $n left @ right $tail right $head right | end", "accepted": true}
+{"rule": "nest | ~ $n ; $inner $tail $head", "procedure": "input left ; left $n left ~ left | right $tail right $head end", "accepted": true}
+{"rule": "nest % ] : $n $inner $tail $head", "procedure": "input left $n left : left ] left % right $tail right $head end", "accepted": true}
+{"rule": "nest @ $n $inner ( $head $tail |", "procedure": "input left $n left @ right ( right $head right $tail right | end", "accepted": true}
+{"rule": "nest ~ $n $inner @ $tail $head ]", "procedure": "input left $n left ~ right @ right $tail right $head right ] end", "accepted": true}
+{"rule": "nest $n ~ $inner $head @ $tail )", "procedure": "input left ~ left $n right $head right @ right $tail right ) end", "accepted": true}
+{"rule": "nest } $n $inner $tail $head + @", "procedure": "input left $n left } right $tail right $head right + right @ end", "accepted": true}
+{"rule": "nest [ { $n $inner $tail ~ $head", "procedure": "input left $n left { left [ right $tail right ~ right $head end", "accepted": true}
+{"rule": "nest [ $n $inner $tail $head ) {", "procedure": "input left $n left [ right $tail right $head right ) right { end", "accepted": true}
+{"rule": "nest $n $inner @ , $tail $head (", "procedure": "input left $n right @ right , right $tail right $head right ( end", "accepted": true}
+{"rule": "nest : $n $inner ) $head ~ $tail", "procedure": "input left $n left : right ) right $head right ~ right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head $tail = ) {", "procedure": "input left $n right $head right $tail right = right ) right { end", "accepted": true}
+{"rule": "nest $n { ; $inner $head ! $tail", "procedure": "input left ; left { left $n right $head right ! right $tail end", "accepted": true}
+{"rule": "nest $n $inner $tail , $head % }", "procedure": "input left $n right $tail right , right $head right % right } end", "accepted": true}
+{"rule": "nest ; $n ) $inner | $head $tail", "procedure": "input left ) left $n left ; right | right $head right $tail end", "accepted": true}
+{"rule": "nest [ $n $inner ; $head : $tail", "procedure": "input left $n left [ right ; right $head right : right $tail end", "accepted": true}
+{"rule": "nest $n $inner $head @ ( $tail }", "procedure": "input left $n right $head right @ right ( right $tail right } end", "accepted": true}
+{"rule": "nest ; ( $n $inner $tail [ $head", "procedure": "input left $n left ( left ; right $tail right [ right $head end", "accepted": true}
+{"rule": "nest $n } $inner ; $head : $tail", "procedure": "input left } left $n right ; right $head right : right $tail end", "accepted": true}
+{"rule": "nest $n ] + $inner $head { $tail", "procedure": "input left + left ] left $n right $head right { right $tail end", "accepted": true}
+{"rule": "nest | : $n $inner $head $tail )", "procedure": "input left $n left : left | right $head right $tail right ) end", "accepted": true}
+{"rule": "nest ! $n % $inner $tail ~ $head", "procedure": "input left % left $n left ! right $tail right ~ right $head end", "accepted": true}
+{"rule": "nest @ | + $n $inner $head $tail", "procedure": "input left $n left + left | left @ right $head right $tail end", "accepted": true}
+{"rule": "nest ! $n % | $inner $tail $head", "procedure": "input left | left % left $n left ! right $tail right $head end", "accepted": true}
+{"rule": "nest $n + $inner = @ $head $tail", "procedure": "input left + left $n right = right @ right $head right $tail end", "accepted": true}
+{"rule": "nest @ $n $inner ~ ) $tail $head", "procedure": "input left $n left @ right ~ right ) right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner ] | $head % $tail", "procedure": "input left $n right ] right | right $head right % right $tail end", "accepted": true}
+{"rule": "nest % ) $n $inner $tail $head }", "procedure": "input left $n left ) left % right $tail right $head right } end", "accepted": true}
+{"rule": "nest $n ] ~ $inner $tail $head {", "procedure": "input left ~ left ] left $n right $tail right $head right { end", "accepted": true}
+{"rule": "nest $n ; $inner $tail $head % !", "procedure": "input left ; left $n right $tail right $head right % right ! end", "accepted": true}
+{"rule": "nest % $n $inner ! $head $tail |", "procedure": "input left $n left % right ! right $head right $tail right | end", "accepted": true}
+{"rule": "nest ~ $n $inner % $head $tail (", "procedure": "input left $n left ~ right % right $head right $tail right ( end", "accepted": true}
+{"rule": "nest $n [ $inner ( ~ $head $tail", "procedure": "input left [ left $n right ( right ~ right $head right $tail end", "accepted": true}
+{"rule": "nest $n ! : $inner $tail , $head", "procedure": "input left : left ! left $n right $tail right , right $head end", "accepted": true}
+{"rule": "nest ] $n $inner | ) $head $tail", "procedure": "input left $n left ] right | right ) right $head right $tail end", "accepted": true}
+{"rule": "nest : | $n $inner @ $head $tail", "procedure": "input left $n left | left : right @ right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner ! $tail ) $head {", "procedure": "input left $n right ! right $tail right ) right $head right { end", "accepted": true}
+{"rule": "nest $n $inner [ | $head $tail %", "procedure": "input left $n right [ right | right $head right $tail right % end", "accepted": true}
+{"rule": "nest $n : $inner { , $head $tail", "procedure": "input left : left $n right { right , right $head right $tail end", "accepted": true}
+{"rule": "nest $n , ) $inner $tail ; $head", "procedure": "input left ) left , left $n right $tail right ; right $head end", "accepted": true}
+{"rule": "nest : $n $inner ( ! $tail $head", "procedure": "input left $n left : right ( right ! right $tail right $head end", "accepted": true}
+{"rule": "nest ~ $n $inner , $head ( $tail", "procedure": "input left $n left ~ right , right $head right ( right $tail end", "accepted": true}
+{"rule": "nest [ ; $n ( $inner $tail $head", "procedure": "input left ( left $n left ; left [ right $tail right $head end", "accepted": true}
+{"rule": "nest $n ) $inner ~ $head $tail ;", "procedure": "input left ) left $n right ~ right $head right $tail right ; end", "accepted": true}
+{"rule": "nest + = $n $inner $head } $tail", "procedure": "input left $n left = left + right $head right } right $tail end", "accepted": true}
+{"rule": "nest : $n $inner { $tail $head =", "procedure": "input left $n left : right { right $tail right $head right = end", "accepted": true}
+{"rule": "nest ] $n $inner : $head $tail )", "procedure": "input left $n left ] right : right $head right $tail right ) end", "accepted": true}
+{"rule": "nest $n } $inner [ : $head $tail", "procedure": "input left } left $n right [ right : right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner ) = } $head $tail", "procedure": "input left $n right ) right = right } right $head right $tail end", "accepted": true}
+{"rule": "nest $n , $inner $head : ) $tail", "procedure": "input left , left $n right $head right : right ) right $tail end", "accepted": true}
+{"rule": "nest : $n { } $inner $tail $head", "procedure": "input left } left { left $n left : right $tail right $head end", "accepted": true}
+{"rule": "nest $n : ~ $inner = $tail $head", "procedure": "input left ~ left : left $n right = right $tail right $head end", "accepted": true}
+{"rule": "nest | $n $inner ] $tail $head @", "procedure": "input left $n left | right ] right $tail right $head right @ end", "accepted": true}
+{"rule": "nest % @ $n + $inner $head $tail", "procedure": "input left + left $n left @ left % right $head right $tail end", "accepted": true}
+{"rule": "nest } $n $inner ; + $tail $head", "procedure": "input left $n left } right ; right + right $tail right $head end", "accepted": true}
+{"rule": "nest $n $inner [ @ % $tail $head", "procedure": "input left $n right [ right @ right % right $tail right $head end", "accepted": true}
+{"rule": "nest { $n $inner ; ) $tail $head", "procedure": "input left $n left { right ; right ) right $tail right $head end", "accepted": true}
+{"rule": "nest [ $n % $inner $head $tail ,", "procedure": "input left % left $n left [ right $head right $tail right , end", "accepted": true}
+{"rule": "nest } $n { $inner ) $head $tail", "procedure": "input left { left $n left } right ) right $head right $tail end", "accepted": true}
+{"rule": "nest $n $inner , $head ] $tail }", "procedure": "input left $n right , right $head right ] right $tail right } end", "accepted": true}
+{"rule": "nest $n $inner $head $tail", "procedure": "input left $n right $head right $head right $tail right $tail end", "accepted": false}

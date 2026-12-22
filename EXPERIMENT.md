@@ -1,6 +1,6 @@
 # Training and testing ManualLab
 
-[Experiment 001 evidence](RESULTS.md) · [Experiment 002 plan](experiments/002/PLAN.md) · [All experiments](experiments/README.md)
+[Experiment 001 evidence](RESULTS.md) · [Experiment 002 plan](experiments/002/PLAN.md) · [Experiment 003 protocol](experiments/003/METHOD.md) · [All experiments](experiments/README.md)
 
 This experiment tests whether a small transformer can use a compact reference manual to write a program in an unfamiliar dialect. It runs locally on a CUDA GPU. The language manipulates a list of integers. The task supplies an ordered sequence of two to four operations. Designing the algorithm from a high-level request is outside this test.
 
@@ -17,6 +17,10 @@ uv pip install --python .venv/Scripts/python.exe --index https://download.pytorc
 ```
 
 These commands reproduce the Experiment 001 mapping run. If you already have an environment, skip setup. The last command prints the query, manual excerpt, generated mapping, program and executed result. Checkpoints stay local. The first experiment's direct pilot is preserved as recorded evidence only.
+
+## Experiment 003
+
+The [reproduction guide](experiments/003/METHOD.md) covers recurrent generation, compiling a manual into a procedure and testing a verified disk cache. All use the same environment as 002. Start with `python -B verify_003.py experiments/003` for an offline recount including the 100-operation cases.
 
 ## Experiment 002
 

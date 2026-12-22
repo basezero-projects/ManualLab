@@ -11,7 +11,7 @@ import torch
 from evaluate import decode, load, lookup, sample_worlds
 from machine import check
 from syntax import instantiate, layouts
-from world import BIND, BLANK, END, INNER, NEST, OP, TASK, A, B, K, render
+from world import BIND, BLANK, END, INNER, LENGTH, NEST, OP, TASK, A, B, K, render
 
 SEED = 151102581899190
 MODES = (
@@ -69,7 +69,9 @@ def probes(rng):
 def score(goal, lex, form, direction, tests, query, manual, mapping, code):
     if END in code:
         code = code[: code.index(END) + 1]
-    valid, passed, exact = check(code, goal, lex, form, direction, tests)
+    valid, passed, exact = check(
+        code, goal, lex, form, direction, tests, limit=max(4, len(goal))
+    )
     expected = [BIND]
     for v, _ in goal:
         expected.extend([v, *lex[v - OP]])
@@ -98,7 +100,7 @@ def trial(model, seed, size, n, mode):
         manuals, _ = lookup(queries[ids], lex[ids], shown, directions, rng, False)
         context = np.column_stack((prompt[ids], queries[ids], manuals))
         # Same decode allowance regardless of syntax. No oracle code length.
-        outputs = decode(model, context, 10 * n + 3)
+        outputs = decode(model, context, min(10 * n + 3, LENGTH + 1 - context.shape[1]))
         for i, form, direction, doc, raw in zip(
             ids, truth, directions, manuals, outputs, strict=True
         ):
@@ -110,6 +112,11 @@ def trial(model, seed, size, n, mode):
         yield {
             "n": n,
             "id": i,
+            **(
+                {"glossary": {render([v]): render(lex[i, v - OP]) for v, _ in tasks[i]}}
+                if n > 4
+                else {}
+            ),
             **score(
                 tasks[i].tolist(),
                 lex[i].tolist(),

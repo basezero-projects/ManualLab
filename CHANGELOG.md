@@ -1,5 +1,11 @@
 # ManualLab changes
 
+## 0.3.0 · 2026-12-22
+
+- Added [Experiment 003](experiments/003/README.md). Compare direct generation with repeated layers, generation of executable syntax rules and reuse of verified procedures on new goals up to 100 operations long.
+- Added paired missing and incorrect manual tests for the compiler, a disk cache with admission and reload checks, and an offline procedure replay. See [the test protocol](experiments/003/METHOD.md) for the work done by the host.
+- Kept the 20,102,400 parameter budget and published the predictions, including failed programs and cache misses. Checkpoints stay local.
+
 ## 0.2.0 · 2026-12-22
 
 - Added variable-length instructions, nested expressions and the Coil manual for Experiment 002. The transformer size stays at 20,102,400 parameters.

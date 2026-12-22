@@ -1,0 +1,288 @@
+{
+  "seed": 151102581899190,
+  "per_length": 256,
+  "probes": 8,
+  "sha256": "e35f1d085d20c905749426d0bd91003789bf7de84e8dad2c27a7c06be037db50",
+  "meta": {
+    "seed": 43117,
+    "batch": 384,
+    "steps": 4800,
+    "params": 20102400,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.9.1+cu128",
+    "experiment": "003b",
+    "passes": 1
+  },
+  "training": {
+    "step": 4800,
+    "n": null,
+    "loss": 0.0,
+    "grad": 0.0,
+    "training_exact": 1.0,
+    "tokens": 39558144,
+    "targets": 23303424,
+    "padded_tps": 493482,
+    "seconds": 97.11,
+    "peak_mib": 1832
+  },
+  "results": {
+    "novel": {
+      "parsed": 768,
+      "passed": 768,
+      "exact": 768,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        256
+      ]
+    },
+    "moved_delimiter": {
+      "parsed": 768,
+      "passed": 768,
+      "exact": 768,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        256
+      ]
+    },
+    "flat_five": {
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "total": 768,
+      "by_length": [
+        0,
+        0,
+        0
+      ]
+    },
+    "nested_seen": {
+      "parsed": 768,
+      "passed": 768,
+      "exact": 768,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        256
+      ]
+    },
+    "nested_new": {
+      "parsed": 768,
+      "passed": 768,
+      "exact": 768,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        256
+      ]
+    },
+    "alternate": {
+      "parsed": 768,
+      "passed": 768,
+      "exact": 768,
+      "total": 768,
+      "by_length": [
+        256,
+        256,
+        256
+      ]
+    },
+    "no_rule": {
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "total": 768,
+      "by_length": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wrong_rule": {
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "total": 768,
+      "by_length": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bare": {
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "total": 768,
+      "by_length": [
+        0,
+        0,
+        0
+      ]
+    },
+    "long_novel": {
+      "parsed": 1024,
+      "passed": 1024,
+      "exact": 1024,
+      "total": 1024,
+      "by_length": [
+        256,
+        256,
+        256,
+        256
+      ]
+    },
+    "reuse_novel": {
+      "parsed": 1024,
+      "passed": 1024,
+      "exact": 1024,
+      "hit": 1024,
+      "total": 1024,
+      "by_length": [
+        256,
+        256,
+        256,
+        256
+      ]
+    },
+    "long_nested_new": {
+      "parsed": 1024,
+      "passed": 1024,
+      "exact": 1024,
+      "total": 1024,
+      "by_length": [
+        256,
+        256,
+        256,
+        256
+      ]
+    },
+    "reuse_nested_new": {
+      "parsed": 1024,
+      "passed": 1024,
+      "exact": 1024,
+      "hit": 1024,
+      "total": 1024,
+      "by_length": [
+        256,
+        256,
+        256,
+        256
+      ]
+    },
+    "long_bare": {
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "total": 1024,
+      "by_length": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "reuse_bare": {
+      "parsed": 0,
+      "passed": 0,
+      "exact": 0,
+      "hit": 0,
+      "total": 1024,
+      "by_length": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "cache": {
+    "candidates": 500,
+    "accepted": 499,
+    "bytes": 35294,
+    "changed_key_misses": 468,
+    "corrupt_rejected": true,
+    "compile_ms": 247.169,
+    "verify_write_ms": 8.05,
+    "reload_check_ms": 12.766
+  },
+  "timing": {
+    "novel_8": {
+      "decode_ms": 39.372,
+      "emit_ms": 1.183,
+      "lookup_ms": 0.03,
+      "warm_emit_ms": 1.114
+    },
+    "novel_16": {
+      "decode_ms": 34.787,
+      "emit_ms": 1.874,
+      "lookup_ms": 0.032,
+      "warm_emit_ms": 1.824
+    },
+    "novel_32": {
+      "decode_ms": 36.096,
+      "emit_ms": 3.035,
+      "lookup_ms": 0.032,
+      "warm_emit_ms": 2.983
+    },
+    "novel_100": {
+      "decode_ms": 37.35,
+      "emit_ms": 8.228,
+      "lookup_ms": 0.038,
+      "warm_emit_ms": 8.562
+    },
+    "nested_new_8": {
+      "decode_ms": 121.341,
+      "emit_ms": 1.067,
+      "lookup_ms": 0.027,
+      "warm_emit_ms": 1.008
+    },
+    "nested_new_16": {
+      "decode_ms": 108.127,
+      "emit_ms": 1.658,
+      "lookup_ms": 0.033,
+      "warm_emit_ms": 1.648
+    },
+    "nested_new_32": {
+      "decode_ms": 110.777,
+      "emit_ms": 2.847,
+      "lookup_ms": 0.038,
+      "warm_emit_ms": 2.949
+    },
+    "nested_new_100": {
+      "decode_ms": 111.021,
+      "emit_ms": 7.432,
+      "lookup_ms": 0.043,
+      "warm_emit_ms": 7.689
+    },
+    "bare_8": {
+      "decode_ms": 40.948,
+      "emit_ms": 1.205,
+      "lookup_ms": 0.016,
+      "warm_emit_ms": 0.22
+    },
+    "bare_16": {
+      "decode_ms": 38.445,
+      "emit_ms": 1.667,
+      "lookup_ms": 0.013,
+      "warm_emit_ms": 0.324
+    },
+    "bare_32": {
+      "decode_ms": 37.531,
+      "emit_ms": 2.916,
+      "lookup_ms": 0.013,
+      "warm_emit_ms": 0.552
+    },
+    "bare_100": {
+      "decode_ms": 37.706,
+      "emit_ms": 8.326,
+      "lookup_ms": 0.02,
+      "warm_emit_ms": 1.588
+    }
+  }
+}

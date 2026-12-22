@@ -11,13 +11,13 @@
 ![Parameters](https://img.shields.io/badge/parameters-20.1M-087F71)
 ![Training](https://img.shields.io/badge/training-from_scratch-3467A9)
 ![GPU](https://img.shields.io/badge/GPU-1%C3%97_RTX_4090-49677E)
-[![Experiment](https://img.shields.io/badge/experiment-002-C47F36)](experiments/002/README.md)
+[![Experiment](https://img.shields.io/badge/experiment-003-C47F36)](experiments/003/README.md)
 
 <p>
   <a href="#the-idea">The idea</a> &middot;
   <a href="#one-real-program">Example</a> &middot;
   <a href="#how-i-test-it">Method</a> &middot;
-  <a href="experiments/002/README.md">Latest results</a> &middot;
+  <a href="experiments/003/README.md">Latest results</a> &middot;
   <a href="#try-it">Quick start</a> &middot;
   <a href="experiments/README.md">Lab notebook</a>
 </p>
@@ -29,6 +29,22 @@
 I wanted to see how much of a local AI's knowledge could live on disk. If the model learns how to find and use information, could I give it a new programming language just by changing the documentation?
 
 I started with a 20 million parameter transformer, random weights and one RTX 4090. I generated small programming languages, trained the model to look up commands and write programs, then froze its weights and gave it manuals for dialects it had never seen.
+
+## Experiment 003 · Can I save what the model figured out?
+
+I gave a 20M model one syntax line and trained it to write a procedure I could save. Then I changed the command spellings and asked for programs up to 100 operations long.
+
+**At 100 operations, 512 of 768 programs were exactly right without calling the model again.** The other 256 requests all needed the same rule. The model had duplicated both command syllables and the verifier refused to save that procedure.
+
+<p align="center">
+  <img src="docs/assets/transfer-003.svg" width="100%" alt="Reserved nesting improved from 652 to 728 to 768 out of 768. The procedure model missed every five-slot flat and punctuation-free nested task.">
+</p>
+
+- **003A** ran three middle layers twice. That helped reserved nesting, but made two unfamiliar instruction lengths harder.
+- **003B** generated short procedures from the manual. The host looked up command spellings and ran the loop. All 768 reserved nested tests passed. All 768 punctuation-free tests failed.
+- **003C** saved 499 verified procedures in 35,294 bytes. Across lengths 8, 16, 32 and 100, all 2,048 cache hits were exact and 1,024 requests missed.
+
+The procedures came from supervised examples. The external loop handled the long programs. [See the actual instructions, failures and timings](experiments/003/README.md) or [reproduce the three tests](experiments/003/METHOD.md).
 
 ## Experiment 002 · Different syntax, same 20M model size
 
@@ -90,9 +106,9 @@ The [independent Rill interpreter](rill_test.py) turned `[4, 2, 7, 1]` into **`[
 
 In Experiment 001 I also hid the manual, supplied incorrect definitions, and changed both the language and the manual together. The model got **zero exact matches** with missing or incorrect documentation. It wrote two different correct programs for **461 pairs** when the language changed along with its manual.
 
-In both experiments the model already knows the 16 operations and gets the requested steps in order. Figuring out the algorithm, reading prose documentation and learning what a new operation does are still open questions.
+This is how the direct models work. In 003B the model gets just the syntax line. A small executor applies the generated procedure to the requested steps and glossary. All the tasks supply the operations in order. Planning an algorithm, reading prose documentation and learning what a new operation does are still open questions.
 
-[Experiment 001](RESULTS.md) · [Experiment 002](experiments/002/README.md) · [Training protocol](EXPERIMENT.md) · [Raw evidence](experiments/README.md)
+[Experiment 001](RESULTS.md) · [Experiment 002](experiments/002/README.md) · [Experiment 003](experiments/003/README.md) · [Training protocol](EXPERIMENT.md) · [Raw evidence](experiments/README.md)
 
 ## Try it
 
@@ -103,21 +119,22 @@ git clone https://github.com/basezero-projects/ManualLab.git
 cd ManualLab
 python verify_results.py experiments/001
 python verify_results.py experiments/002
+python verify_003.py experiments/003
 ```
 
-**Train a fresh model for Experiment 002.** I tested this on Windows with Python 3.12, uv and a CUDA GPU with BF16 support. The repository includes training code and traces. Weights are generated locally.
+**Train a fresh model for Experiment 003B and run B and C.** I tested this on Windows with Python 3.12, uv and a CUDA GPU with BF16 support. The repository includes training code and traces. Weights are generated locally.
 
 ```powershell
 uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe --index https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match -r requirements.txt
-.venv\Scripts\python.exe -B train.py runs/syntax --experiment 002
-.venv\Scripts\python.exe -B evaluate_syntax.py runs/syntax/final.pt runs/syntax-eval
+.venv\Scripts\python.exe -B train.py runs/compiler --experiment 003b
+.venv\Scripts\python.exe -B evaluate_skills.py runs/compiler/final.pt runs/003/skills
 ```
 
-See [the experiment guide](EXPERIMENT.md) to run the full evaluation or write a manual of your own.
+See [the 003 run guide](experiments/003/METHOD.md) for A and the baseline, or [the manual format](EXPERIMENT.md) to write a dialect of your own.
 
 ## What I want to test next
 
-What happens when the manual has a different rule for each operation? So far every command in a language shares one template. Mixing instruction formats within a single program would test whether the model can keep track of which rule applies at each step.
+Why did every four-field nested rule fail when adding a single symbol fixed all 1,920 variants? I want to separate the effect of punctuation from the length of the rule. A second question is whether the model can choose a different procedure for each operation in one program.
 
 [Experiment log](experiments/README.md) · [Changes](CHANGELOG.md)
